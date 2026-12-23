@@ -30,8 +30,8 @@ because on-demand drivers absorb most planning mistakes. How orders are bundled 
 * **Delivery results are simulated.** There are no delivery orders and no driver accept or decline records
   in the data. Orders are synthetic, acceptance follows an assumed curve, and both are labelled so below.
 * **The final eight weeks are a holdout.** They were scored once, after every model and setting was fixed.
-* **Not run:** BigQuery and Vertex AI (code only, no cloud account), and the generated Feast definitions (the API
-  uses its own Redis store with the same features). The public dashboard shows saved results; the forecast API
+* **Not run:** Vertex AI (code only), and the generated Feast definitions (the API uses its own Redis store with
+  the same features). BigQuery was run once as a check; the models and results use the local warehouse. The public dashboard shows saved results; the forecast API
   runs locally only.
 * Every table between `results` markers is written by `python -m mfe.readme` from files in `reports/`.
 
@@ -48,6 +48,22 @@ because on-demand drivers absorb most planning mistakes. How orders are bundled 
 | Zone-hours, zero-filled | 6,917,952 (4.3% are zero) |
 | Congestion zones by geometry / by fee data / disagreements | 38 / 38 / 0 |
 <!-- /results:data -->
+
+### The same warehouse on BigQuery
+
+The dbt models run on DuckDB locally and on BigQuery. All 36 months were loaded into BigQuery, the same models
+and tests were run there, and the totals were compared. Median travel times are left out of the comparison,
+because BigQuery's medians are approximate.
+
+<!-- results:bigquery -->
+| BigQuery run | Result |
+|---|---|
+| Trips loaded, partitioned by day and clustered by zone | 734,731,641 (148 GB) |
+| Tables and views built | 9 |
+| Build and test time | 22 seconds, 194 GB scanned |
+| Data tests passed | 22 of 22 |
+| Totals equal to the local warehouse | 30 of 30 |
+<!-- /results:bigquery -->
 
 ## Demand forecasts
 

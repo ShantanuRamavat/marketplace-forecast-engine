@@ -1,4 +1,4 @@
-# Vertex AI custom training job for the scheduled retrain. WRITTEN, NOT RUN (no GCP account).
+# Vertex AI custom training job for the scheduled retrain. WRITTEN, NOT RUN.
 #
 #   gcloud ai custom-jobs create --region=us-central1 \
 #     --display-name=mfe-retrain --config=infra/vertex/training_job.yaml

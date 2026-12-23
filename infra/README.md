@@ -26,11 +26,21 @@ python -m mfe.streaming.replay --extract --day 2026-07-10
 KAFKA_BOOTSTRAP=localhost:19092 python -m mfe.streaming.replay --day 2026-07-10 --speed 0 1440
 ```
 
+## BigQuery
+
+Needs a Google Cloud project with billing (the free trial is enough) and a login with
+`gcloud auth application-default login`.
+
+```
+python infra/bigquery/load_tlc.py --project P --all --dry-run     # sends nothing
+python infra/bigquery/load_tlc.py --project P --all               # resumes if interrupted
+cd dbt && GCP_PROJECT=P DBT_PROFILES_DIR=. dbt build --target bq && cd ..
+python infra/bigquery/compare.py --project P --build dbt/target/run_results.json
+```
+
+Every query has a limit on bytes billed. The last command writes `reports/bigquery.json`. Delete the project
+afterwards to stop storage costs.
+
 ## Written, not run
 
-There was no Google Cloud account for this project, so these have never been executed:
-
-* `bigquery/load_tlc.py`: loads the monthly files, partitioned by request date and clustered by zone,
-  with a limit on bytes billed per query. `--dry-run` sends nothing.
-* `bigquery/compare.py`: compares the dbt tables on BigQuery with the local warehouse.
 * `vertex/`: training image and custom job spec for the scheduled retrain.

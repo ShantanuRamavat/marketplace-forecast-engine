@@ -3,7 +3,7 @@
 Counts must be equal and money, miles and minutes must agree to 1 part in a million (float sums
 depend on order). Medians are not compared: BigQuery's are approximate, DuckDB's are exact.
 
-    python infra/bigquery/compare.py --project P
+    python infra/bigquery/compare.py --project P --build dbt/target/run_results.json
     python infra/bigquery/compare.py --local-only      # print the local side, no cloud access
 """
 from __future__ import annotations
@@ -70,10 +70,29 @@ def cloud(project: str, dataset: str) -> tuple[dict, int]:
     out, scanned = {}, 0
     for name, sql in CHECKS.items():
         job = bq.query(sql.format(d=f"`{project}`.{dataset}."),
-                       job_config=bigquery.QueryJobConfig(maximum_bytes_billed=BUDGET_BYTES))
+                       job_config=bigquery.QueryJobConfig(maximum_bytes_billed=BUDGET_BYTES,
+                                                           use_query_cache=False))
         out[name] = plain(dict(next(iter(job.result())).items()))
         scanned += job.total_bytes_processed or 0
     return out, scanned
+
+
+def raw_table(project: str) -> dict:
+    from google.cloud import bigquery
+    t = bigquery.Client(project=project, location="US").get_table(f"{project}.raw.fhvhv_trips")
+    return {"rows": t.num_rows, "gb": round(t.num_bytes / 1e9, 1)}
+
+
+def build_summary(path: str) -> dict:
+    """What the last full `dbt build --target bq` did, from dbt's own run_results.json."""
+    r = json.loads(Path(path).read_text(encoding="utf-8"))
+    if r["metadata"].get("adapter_type", "bigquery") != "bigquery" or r["args"].get("target") != "bq":
+        raise SystemExit(f"{path} is not from a BigQuery run")
+    kinds = [(x["unique_id"].split(".")[0], x["status"]) for x in r["results"]]
+    return {"finished": r["metadata"]["generated_at"], "seconds": round(r["elapsed_time"], 1),
+            "models_built": kinds.count(("model", "success")), "tests_passed": kinds.count(("test", "pass")),
+            "tests": sum(k == "test" for k, _ in kinds),
+            "gb_scanned": round(sum(x["adapter_response"].get("bytes_processed") or 0 for x in r["results"]) / 1e9, 1)}
 
 
 def compare(a: dict, b: dict) -> dict:
@@ -85,18 +104,20 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--project")
     ap.add_argument("--dataset", default="mfe")
+    ap.add_argument("--build", help="run_results.json of the dbt build to record")
     ap.add_argument("--local-only", action="store_true")
     args = ap.parse_args()
     mine = local()
     if args.local_only:
         print(json.dumps(mine, indent=1))
         raise SystemExit
-    if not args.project:
-        ap.error("--project is required")
+    if not (args.project and args.build):
+        ap.error("--project and --build are required")
+    build = build_summary(args.build)
     theirs, scanned = cloud(args.project, args.dataset)
     tables = compare(mine, theirs)
     checks = [c for t in tables.values() for c in t.values()]
-    report = {"checks": len(checks), "equal": sum(c["equal"] for c in checks),
+    report = {"raw_table": raw_table(args.project), "build": build, "checks": len(checks), "equal": sum(c["equal"] for c in checks),
               "relative_tolerance_for_decimals": REL_TOL, "gb_scanned": round(scanned / 1e9, 2), "tables": tables}
     (ROOT / "reports" / "bigquery.json").write_text(json.dumps(report, indent=1))
     for t, row in tables.items():

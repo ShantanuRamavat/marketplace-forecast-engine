@@ -1,0 +1,182 @@
+{
+ "raw_table": {
+  "rows": 734731641,
+  "gb": 147.6
+ },
+ "build": {
+  "finished": "2026-12-23T22:41:25.257458Z",
+  "seconds": 21.6,
+  "models_built": 9,
+  "tests_passed": 22,
+  "tests": 22,
+  "gb_scanned": 194.0
+ },
+ "checks": 30,
+ "equal": 30,
+ "relative_tolerance_for_decimals": 1e-06,
+ "gb_scanned": 0.73,
+ "tables": {
+  "dim_zones": {
+   "n_rows": {
+    "local": 263,
+    "bigquery": 263,
+    "equal": true
+   },
+   "boroughs": {
+    "local": 6,
+    "bigquery": 6,
+    "equal": true
+   }
+  },
+  "fct_zone_hour_demand": {
+   "n_rows": {
+    "local": 6917952,
+    "bigquery": 6917952,
+    "equal": true
+   },
+   "trips": {
+    "local": 734687045,
+    "bigquery": 734687045,
+    "equal": true
+   },
+   "uber_trips": {
+    "local": 536207160,
+    "bigquery": 536207160,
+    "equal": true
+   },
+   "lyft_trips": {
+    "local": 198479885,
+    "bigquery": 198479885,
+    "equal": true
+   },
+   "cbd_fee_trips": {
+    "local": 151287244,
+    "bigquery": 151287244,
+    "equal": true
+   },
+   "zero_hours": {
+    "local": 295252,
+    "bigquery": 295252,
+    "equal": true
+   },
+   "max_trips": {
+    "local": 3149,
+    "bigquery": 3149,
+    "equal": true
+   },
+   "trips_by_zone": {
+    "local": 101540904335,
+    "bigquery": 101540904335,
+    "equal": true
+   },
+   "trips_by_hour": {
+    "local": 9819748363,
+    "bigquery": 9819748363,
+    "equal": true
+   },
+   "driver_pay": {
+    "local": 15209336838.240011,
+    "bigquery": 15209336838.240023,
+    "equal": true
+   },
+   "trip_miles": {
+    "local": 3679642855.2540145,
+    "bigquery": 3679642855.2540035,
+    "equal": true
+   },
+   "trip_minutes": {
+    "local": 14667449678.666683,
+    "bigquery": 14667449678.66659,
+    "equal": true
+   }
+  },
+  "fct_zone_15min_demand": {
+   "n_rows": {
+    "local": 9215520,
+    "bigquery": 9215520,
+    "equal": true
+   },
+   "trips": {
+    "local": 254786623,
+    "bigquery": 254786623,
+    "equal": true
+   },
+   "trips_by_zone": {
+    "local": 35111570623,
+    "bigquery": 35111570623,
+    "equal": true
+   },
+   "trips_by_minute": {
+    "local": 5703892890,
+    "bigquery": 5703892890,
+    "equal": true
+   }
+  },
+  "fct_zone_pair_travel": {
+   "n_rows": {
+    "local": 653864,
+    "bigquery": 653864,
+    "equal": true
+   },
+   "trips": {
+    "local": 62993420,
+    "bigquery": 62993420,
+    "equal": true
+   },
+   "trip_miles": {
+    "local": 302653150.6700002,
+    "bigquery": 302653150.67000115,
+    "equal": true
+   }
+  },
+  "fct_driver_pay_rates": {
+   "n_rows": {
+    "local": 222667,
+    "bigquery": 222667,
+    "equal": true
+   },
+   "trips": {
+    "local": 734687045,
+    "bigquery": 734687045,
+    "equal": true
+   },
+   "driver_pay": {
+    "local": 15209336838.240067,
+    "bigquery": 15209336838.240082,
+    "equal": true
+   }
+  },
+  "qa_trip_quality": {
+   "n_rows": {
+    "local": 36,
+    "bigquery": 36,
+    "equal": true
+   },
+   "trips": {
+    "local": 734729790,
+    "bigquery": 734729790,
+    "equal": true
+   },
+   "bad_time": {
+    "local": 9697,
+    "bigquery": 9697,
+    "equal": true
+   },
+   "missing_zone": {
+    "local": 33071,
+    "bigquery": 33071,
+    "equal": true
+   },
+   "out_of_month": {
+    "local": 92196,
+    "bigquery": 92196,
+    "equal": true
+   },
+   "duplicates": {
+    "local": 1210,
+    "bigquery": 1210,
+    "equal": true
+   }
+  }
+ }
+}

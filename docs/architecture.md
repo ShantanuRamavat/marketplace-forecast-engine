@@ -76,4 +76,5 @@ not seen. Repeating the same weeks would produce the same model.
 
 ## What is not run
 
-BigQuery and Vertex AI files are written but not run (no cloud credentials). The dashboard is public as a static page; the API is not deployed.
+The Vertex AI files are written but not run. The warehouse was built once on BigQuery and matched the local one
+(`reports/bigquery.json`); everything else reads the local warehouse. The dashboard is public as a static page; the API is not deployed.

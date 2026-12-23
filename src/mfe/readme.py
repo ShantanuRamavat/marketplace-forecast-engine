@@ -303,6 +303,18 @@ def section_gate() -> str:
                   for k, v in g["gate"].items()])
 
 
+def section_bigquery() -> str:
+    b = load("bigquery")
+    r, d = b["raw_table"], b["build"]
+    return table(["BigQuery run", "Result"], [
+        ["Trips loaded, partitioned by day and clustered by zone", f"{r['rows']:,} ({r['gb']:.0f} GB)"],
+        ["Tables and views built", d["models_built"]],
+        ["Build and test time", f"{d['seconds']:.0f} seconds, {d['gb_scanned']:.0f} GB scanned"],
+        ["Data tests passed", f"{d['tests_passed']} of {d['tests']}"],
+        ["Totals equal to the local warehouse", f"{b['equal']} of {b['checks']}"],
+    ])
+
+
 def section_agent() -> str:
     a = load("agent_eval")
     if a["status"] != "scored":

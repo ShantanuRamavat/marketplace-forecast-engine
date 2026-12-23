@@ -55,6 +55,7 @@ forecast worth more than about one percent.
   drivers arrive. The README shows how the result moves when they change.
 * The city's event archive ended before the holdout began, so the model saw no large events in those weeks. I
   found this after scoring and did not score again.
-* BigQuery, Vertex AI and Feast files are written but were never run.
+* Vertex AI and Feast files are written but were never run. The warehouse was also built on BigQuery, where its
+  totals matched the local one.
 
 Full tables: [README](../README.md). Design: [architecture](architecture.md).
