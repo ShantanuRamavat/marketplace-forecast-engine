@@ -1,5 +1,6 @@
 # Marketplace forecast-then-optimize engine
 
+**[Demo video](https://youtu.be/IR4eH4Gyd1c)** (1:43, captions, no sound) |
 **[Live dashboard](https://shantanuramavat.github.io/marketplace-forecast-engine/)** (saved results) |
 [Two-page write-up](docs/writeup.md) | [Architecture](docs/architecture.md)
 
