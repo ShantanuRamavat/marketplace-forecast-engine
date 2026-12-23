@@ -10,11 +10,11 @@ with raw as (
     cast(dropoff_datetime as timestamp)             as dropoff_ts,
     cast(PULocationID as integer)                   as pu_zone,
     cast(DOLocationID as integer)                   as do_zone,
-    cast(trip_miles as double)                      as trip_miles,
-    cast(trip_time as double)                       as trip_seconds,
-    cast(base_passenger_fare as double)             as base_passenger_fare,
-    cast(driver_pay as double)                      as driver_pay,
-    coalesce(cast(cbd_congestion_fee as double), 0) as cbd_congestion_fee
+    cast(trip_miles as {{ float64() }})                      as trip_miles,
+    cast(trip_time as {{ float64() }})                       as trip_seconds,
+    cast(base_passenger_fare as {{ float64() }})             as base_passenger_fare,
+    cast(driver_pay as {{ float64() }})                      as driver_pay,
+    coalesce(cast(cbd_congestion_fee as {{ float64() }}), 0) as cbd_congestion_fee
   from {{ raw_trips() }}
 )
 select

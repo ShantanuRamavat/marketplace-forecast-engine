@@ -31,5 +31,6 @@ KAFKA_BOOTSTRAP=localhost:19092 python -m mfe.streaming.replay --day 2026-07-10 
 There was no Google Cloud account for this project, so these have never been executed:
 
 * `bigquery/load_tlc.py`: loads the monthly files, partitioned by request date and clustered by zone,
-  with a limit on bytes billed per query.
+  with a limit on bytes billed per query. `--dry-run` sends nothing.
+* `bigquery/compare.py`: compares the dbt tables on BigQuery with the local warehouse.
 * `vertex/`: training image and custom job spec for the scheduled retrain.

@@ -57,3 +57,8 @@
   {% endfor %}
   {{ return(out) }}
 {% endmacro %}
+
+{# 64-bit float: BigQuery has no DOUBLE, and FLOAT is only 32 bits on DuckDB. #}
+{% macro float64() %}{{ return(adapter.dispatch('float64')()) }}{% endmacro %}
+{% macro duckdb__float64() %}double{% endmacro %}
+{% macro bigquery__float64() %}float64{% endmacro %}
