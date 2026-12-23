@@ -1,0 +1,138 @@
+{
+  "policy_start": "2025-01-05",
+  "window": [
+    "2023-11-05",
+    "2026-01-04"
+  ],
+  "outcome": "log weekly completed FHV pickups (served demand)",
+  "zones": {
+    "treated": 38,
+    "controls": 212,
+    "matched_controls": 40,
+    "border": 12
+  },
+  "main_spec": "yoy_matched",
+  "estimates": {
+    "yoy_matched": {
+      "log_effect": -0.004790400587871935,
+      "se": 0.010653254623498885,
+      "pct": -0.47789449186905864,
+      "pct_lo": -2.6606907320315747,
+      "pct_hi": 1.7538501069976575,
+      "n_treated": 38,
+      "n_control": 40
+    },
+    "yoy_matched_no_border": {
+      "log_effect": -0.011206349117330934,
+      "se": 0.011123636527469304,
+      "pct": -1.1143791884519307,
+      "pct_lo": -3.398458814702923,
+      "pct_hi": 1.223705991696467,
+      "n_treated": 32,
+      "n_control": 36
+    },
+    "yoy_all_controls": {
+      "log_effect": -0.0109088760673493,
+      "se": 0.00757931012899315,
+      "pct": -1.0849590055909786,
+      "pct_lo": -2.592406573982435,
+      "pct_hi": 0.4458173207702071,
+      "n_treated": 38,
+      "n_control": 212
+    },
+    "yoy_all_controls_no_border": {
+      "log_effect": -0.01675125126991403,
+      "se": 0.006806116188631895,
+      "pct": -1.6611729203057954,
+      "pct_lo": -3.0167998441703103,
+      "pct_hi": -0.28659710267665395,
+      "n_treated": 32,
+      "n_control": 206
+    },
+    "yoy_all_controls_volume_weighted": {
+      "log_effect": -0.01072239859253062,
+      "se": 0.006274121397946692,
+      "pct": -1.0665118585895161,
+      "pct_lo": -2.325605113158053,
+      "pct_hi": 0.20881201430572333,
+      "n_treated": 38,
+      "n_control": 212
+    },
+    "levels_matched": {
+      "log_effect": -0.06439446984675892,
+      "se": 0.013966507568868598,
+      "pct": -6.236494218747094,
+      "pct_lo": -8.923333453961899,
+      "pct_hi": -3.4703909376502375,
+      "n_treated": 38,
+      "n_control": 40
+    },
+    "levels_all_controls": {
+      "log_effect": -0.09704533352515667,
+      "se": 0.006861741659125494,
+      "pct": -9.248513564720446,
+      "pct_lo": -10.501519880645507,
+      "pct_hi": -7.977964774044367,
+      "n_treated": 38,
+      "n_control": 212
+    },
+    "placebo_yoy_2024-12-01": {
+      "log_effect": 0.002158079255503001,
+      "se": 0.0069675458584955345,
+      "pct": 0.21604095845829482,
+      "pct_lo": -1.2270356596941754,
+      "pct_hi": 1.680200978731649,
+      "n_treated": 38,
+      "n_control": 40
+    },
+    "placebo_levels_2024-07-07": {
+      "log_effect": -0.011096874872843426,
+      "se": 0.009667204922526306,
+      "pct": -1.1035531672484742,
+      "pct_lo": -3.0738747095224044,
+      "pct_hi": 0.9068212190684244,
+      "n_treated": 38,
+      "n_control": 40
+    }
+  },
+  "pre_trends": {
+    "yoy": {
+      "pre_bins": 1,
+      "wald": 0.6770560948916047,
+      "p_value": 0.4106022941777846,
+      "max_abs_pre_gap_pct": 0.6155387102719054
+    },
+    "levels": {
+      "pre_bins": 14,
+      "wald": 185.9855578391351,
+      "p_value": 3.942231257663526e-32,
+      "max_abs_pre_gap_pct": 9.444105721603286
+    }
+  },
+  "synthetic_control": {
+    "log_effect": -0.07450425444276124,
+    "pct": -7.179647493818517,
+    "pct_lo": -8.89710150214285,
+    "pct_hi": -5.51480393729658,
+    "pre_rmspe": 0.029401005546981752,
+    "post_pre_ratio": 2.8476459249143975,
+    "placebo_groups": 200,
+    "p_value": 0.8308457711442786,
+    "season_aligned": {
+      "pct": -6.770414846955269,
+      "pct_lo": -8.516669175880697,
+      "pct_hi": -5.080733061829892,
+      "p_value": 0.004975124378109453
+    },
+    "top_donors": {
+      "DUMBO/Vinegar Hill": 0.259,
+      "Upper East Side North": 0.245,
+      "Greenpoint": 0.213,
+      "Gowanus": 0.173,
+      "Morningside Heights": 0.042,
+      "Roosevelt Island": 0.039,
+      "Yorkville West": 0.024,
+      "Breezy Point/Fort Tilden/Riis Beach": 0.004
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "train": {
+    "month": "2026-07",
+    "trips": 1046809
+  },
+  "test": {
+    "month": "2026-08",
+    "trips": 1025437
+  },
+  "sample_pct": 5,
+  "mean_pay": 20.92976361297671,
+  "trees": 290,
+  "results": {
+    "constant_median": {
+      "mae": 11.670897568548822,
+      "median_ae": 7.629999999999999,
+      "wape": 0.5576220441072122,
+      "bias": -5.389763612976712
+    },
+    "formula_expected_distance_time": {
+      "mae": 4.936633634373874,
+      "median_ae": 2.956113588776393,
+      "wape": 0.23586666938336087,
+      "bias": 0.3168361516402305
+    },
+    "lightgbm_pre_trip": {
+      "mae": 4.5098116575636205,
+      "median_ae": 2.5079111976531365,
+      "wape": 0.21547360691486656,
+      "bias": -1.2393106373596965
+    },
+    "reference_formula_actual_distance_time": {
+      "mae": 1.9603133185515687,
+      "median_ae": 0.8027328588196951,
+      "wape": 0.09366151260954282,
+      "bias": 0.16570821802086258
+    }
+  },
+  "mae_reduction_vs_formula_pct": 8.646012818092963,
+  "mae_by_trip_type": {
+    "airport": {
+      "n": 88625,
+      "formula": 9.54354095545074,
+      "lightgbm": 8.619629626494786
+    },
+    "other": {
+      "n": 805516,
+      "formula": 4.622797150623453,
+      "lightgbm": 4.194798514399196
+    },
+    "within CRZ": {
+      "n": 131296,
+      "formula": 3.7523869529385467,
+      "lightgbm": 3.6683199863223788
+    }
+  }
+}

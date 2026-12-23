@@ -6,9 +6,9 @@ mfe:
     local:
       type: duckdb
       path: ../data/warehouse.duckdb
-      threads: 8
+      threads: 4                # models that build at the same time
       settings:
-        memory_limit: "10GB"
+        memory_limit: "5GB"     # keep below free RAM (16 GB laptop)
         temp_directory: "../.tmp/duckdb"
         preserve_insertion_order: false
     bq:

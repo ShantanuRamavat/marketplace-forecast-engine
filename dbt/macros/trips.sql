@@ -45,3 +45,15 @@
 {% macro month_str(col) %}{{ return(adapter.dispatch('month_str')(col)) }}{% endmacro %}
 {% macro duckdb__month_str(col) %}strftime({{ col }}, '%Y-%m'){% endmacro %}
 {% macro bigquery__month_str(col) %}format_timestamp('%Y-%m', {{ col }}){% endmacro %}
+
+{# Months of the study window as 'YYYY-MM' strings. #}
+{% macro study_months() %}
+  {% set out = [] %}
+  {% set y = var('window_start')[:4] | int %}
+  {% set m = var('window_start')[5:7] | int %}
+  {% for i in range(var('expected_months')) %}
+    {% set k = m - 1 + i %}
+    {% do out.append("%04d-%02d" | format(y + k // 12, k % 12 + 1)) %}
+  {% endfor %}
+  {{ return(out) }}
+{% endmacro %}

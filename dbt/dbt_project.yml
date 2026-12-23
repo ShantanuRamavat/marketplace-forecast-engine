@@ -15,9 +15,11 @@ vars:
   window_end: "2026-11-01"          # exclusive
   expected_months: 36
   # DuckDB target reads the monthly Parquet files directly.
+  raw_trips_dir: "../data/raw/fhvhv"
   raw_trips_glob: "../data/raw/fhvhv/fhvhv_tripdata_*.parquet"
   # Travel-time and pay-rate tables are built from data before this date so the
   # pay model's test period never sees its own trips.
+  feature_table_start: "2026-04-01"
   feature_table_end: "2026-07-01"
   # Quality thresholds (share of rows).
   max_duplicate_share: 0.001

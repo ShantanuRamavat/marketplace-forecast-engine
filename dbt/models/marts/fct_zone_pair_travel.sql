@@ -1,17 +1,16 @@
--- Typical travel between zone pairs by hour of day, from trips before
+-- Typical travel between zone pairs by hour of day, from the three months before
 -- feature_table_end only. The pay model and the router use these as
--- "known before the trip" estimates of distance and time.
-{{ config(materialized='table') }}
-select
-  pu_zone,
-  do_zone,
-  cast({{ dbt.date_part('hour', 'request_ts') }} as integer)                     as hour_of_day,
-  count(*)                                                                         as n_trips,
-  {{ median('trip_miles') }}                                                       as median_miles,
-  {{ median('trip_seconds / 60.0') }}                                              as median_minutes,
-  avg(trip_miles)                                                                  as mean_miles,
-  avg(trip_seconds / 60.0)                                                         as mean_minutes
-from {{ ref('stg_trips_clean') }}
-where request_ts < timestamp '{{ var("feature_table_end") }}'
-group by 1, 2, 3
-having count(*) >= 5
+-- "known before the trip" estimates.
+-- DuckDB: exact medians hold every value in memory, so the table is filled in eight
+-- chunks of pickup zones (post-hooks); in one pass it spills to disk and stalls.
+-- BigQuery: one query.
+{# Hooks are rendered when they run, so the ref inside them stays literal here. #}
+{% set trips = "{{ ref('stg_trips_clean') }}" %}
+{% set hooks = [] %}
+{% if target.type == 'duckdb' %}
+  {% for k in range(8) %}
+    {% do hooks.append("insert into {{ this }} " ~ pair_travel_sql(trips, "pu_zone % 8 = " ~ k)) %}
+  {% endfor %}
+{% endif %}
+{{ config(materialized='table', post_hook=hooks) }}
+{{ pair_travel_sql(ref('stg_trips_clean'), 'false' if target.type == 'duckdb' else 'true') }}

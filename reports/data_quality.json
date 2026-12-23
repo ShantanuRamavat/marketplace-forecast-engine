@@ -1,0 +1,24 @@
+{
+  "files": 36,
+  "rows_in_window": 734729790,
+  "first_request": "2023-11-01 00:00:00",
+  "last_request": "2026-10-31 23:59:16",
+  "duplicate_rows": 1210,
+  "bad_time_rows": 9697,
+  "bad_time_share": 1.3198049312795661e-05,
+  "missing_zone_rows": 33071,
+  "missing_zone_share": 4.501110537521556e-05,
+  "worst_file_bad_time_share": 0.00013063232785267984,
+  "out_of_month_rows": 92196,
+  "clean_trips": 734687045,
+  "zone_hours": 6917952,
+  "zero_zone_hour_share": 0.04267910502992793,
+  "crz_check": {
+    "rule": "share of pickups with a congestion fee > 0.9",
+    "zones_flagged_by_geometry": 38,
+    "zones_flagged_by_fee": 38,
+    "min_fee_share_inside": 0.9611611370908715,
+    "max_fee_share_outside": 0.7391304347826086,
+    "disagreements": []
+  }
+}

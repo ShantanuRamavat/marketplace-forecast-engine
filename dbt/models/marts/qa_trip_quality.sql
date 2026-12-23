@@ -12,17 +12,6 @@ with per_file as (
     sum(case when {{ month_str('request_ts') }} <> substr(source_file, 16, 7) then 1 else 0 end) as n_out_of_month
   from {{ ref('stg_trips') }}
   group by 1
-),
-dups as (
-  select source_file, sum(n - 1) as n_duplicates
-  from (
-    select source_file, count(*) as n
-    from {{ ref('stg_trips') }}
-    group by source_file, hvfhs_license_num, request_ts, pickup_ts, dropoff_ts, pu_zone, do_zone,
-             trip_miles, trip_seconds, driver_pay
-    having count(*) > 1
-  ) d
-  group by 1
 )
 select p.*, coalesce(d.n_duplicates, 0) as n_duplicates
-from per_file p left join dups d using (source_file)
+from per_file p left join {{ ref('qa_trip_duplicates') }} d using (source_file)

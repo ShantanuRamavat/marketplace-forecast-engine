@@ -34,7 +34,7 @@ class QuantileLGBM:
         return self
 
     def predict_norm(self, X: pd.DataFrame) -> np.ndarray:
-        P = np.column_stack([self.models[q].predict(X[FEATURES], num_threads=14)
+        P = np.column_stack([self.models[q].predict(X[FEATURES], num_threads=self.params["num_threads"])
                              for q in self.quantiles])
         return np.sort(np.maximum(P, 0), axis=1)  # no crossing, no negatives
 
@@ -63,11 +63,11 @@ class QuantileLGBM:
 
 def train_on_window(fb: FeatureBuilder, start: int, end: int, zone_idx: np.ndarray,
                     rng: np.random.Generator, origin_step: int = 3, k_horizons: int = 3,
-                    n_estimators: int = 500) -> QuantileLGBM:
+                    n_estimators: int = 500, num_threads: int = 14) -> QuantileLGBM:
     """Train on origins in [start, end - max_h], so every target lies before `end`."""
     hmax = max(fb.res.horizons)
     origins = np.arange(max(start, fb.min_origin), end - hmax, origin_step)
     t, z, h = fb.sample(origins, zone_idx, k_horizons, rng)
     X = fb.rows(t, z, h)
     y = fb.target(t, z, h) / fb.scale_at(t, z)
-    return QuantileLGBM(n_estimators=n_estimators).fit(X, y)
+    return QuantileLGBM(n_estimators=n_estimators, params={"num_threads": num_threads}).fit(X, y)

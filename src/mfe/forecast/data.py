@@ -4,16 +4,17 @@ from __future__ import annotations
 from dataclasses import dataclass
 from functools import lru_cache
 
-import duckdb
 import numpy as np
 import pandas as pd
 
 from mfe.config import PROCESSED, SETTINGS, WAREHOUSE_DB
-from mfe.data.zones import load_neighbors, load_zones
+from mfe.data.tables import load_neighbors, load_zones
 from mfe.features.spec import HOURLY, QUARTER, FeatureBuilder, Resolution
 
 
 def _query(sql: str) -> pd.DataFrame:
+    import duckdb  # only needed for the export step
+
     con = duckdb.connect(str(WAREHOUSE_DB), read_only=True)
     try:
         return con.execute(sql).df()

@@ -11,14 +11,20 @@ Fold list (chronological, so special-day conformal scores only flow forward):
     so holiday coverage is measured on real holidays, not a handful of hours;
   * six consecutive folds before the holdout.
 
-    python -m mfe.forecast.backtest            # all folds
-    python -m mfe.forecast.backtest --holdout  # final eight weeks, once
+Training folds do not depend on each other, so they run in parallel worker
+processes; calibration then runs in date order.
+
+    python -m mfe.forecast.backtest                  # all folds
+    python -m mfe.forecast.backtest --calibrate-only # reuse saved raw predictions
+    python -m mfe.forecast.backtest --holdout        # final eight weeks, once
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import time
+from concurrent.futures import ProcessPoolExecutor, as_completed
 
 import numpy as np
 import pandas as pd
@@ -44,10 +50,10 @@ def fold_starts() -> list[tuple[str, pd.Timestamp]]:
 
 
 def eval_origins(p: Panel, start: pd.Timestamp, end: pd.Timestamp) -> np.ndarray:
-    """Origins whose 24-hour window lies in [start, end)."""
+    """Origins whose 24-hour target window lies entirely in [start, end)."""
     s = p.idx(start) - 1
-    e = p.idx(end) - max(p.res.horizons) if end in p.slots else len(p.slots) - max(p.res.horizons)
-    t = np.arange(s, e + 1)
+    end_idx = p.idx(end) if end in p.slots else len(p.slots)
+    t = np.arange(s, end_idx - max(p.res.horizons))
     return t[np.isin(p.slots[t].hour, EVAL_ORIGIN_HOURS) | (t == s)]
 
 
@@ -78,47 +84,64 @@ def mase_scales(p: Panel, end: int, weeks: int = TRAIN_WEEKS) -> np.ndarray:
     return np.abs(Y - prev).mean(0)
 
 
-def run_fold(p: Panel, name: str, test_start: pd.Timestamp, test_end: pd.Timestamp,
-             bank: pd.DataFrame | None, rng: np.random.Generator) -> dict:
+def raw_path(name: str, part: str):
+    return PRED_DIR / f"raw_{name}_{part}.parquet"
+
+
+def train_fold(name: str, test_start: pd.Timestamp, test_end: pd.Timestamp,
+               num_threads: int = 14) -> str:
+    """Fit on the training window and save raw (uncalibrated) calibration and test predictions."""
     t0 = time.time()
+    p = load_panel("hourly")
     fb = p.builder()
     cal_start = test_start - pd.Timedelta(weeks=CAL_WEEKS)
     train_start = cal_start - pd.Timedelta(weeks=TRAIN_WEEKS)
     zone_idx = np.arange(p.Y.shape[1])
-    model = train_on_window(fb, p.idx(train_start), p.idx(cal_start), zone_idx, rng)
+    rng = np.random.default_rng([SETTINGS.seed, p.idx(test_start)])
+    model = train_on_window(fb, p.idx(train_start), p.idx(cal_start), zone_idx, rng,
+                            num_threads=num_threads)
 
     mean_hourly = p.Y[p.idx(train_start):p.idx(cal_start)].mean(0)
     bucket = dict(zip(p.zone_ids, size_bucket(mean_hourly)))
     ms = dict(zip(p.zone_ids, mase_scales(p, p.idx(cal_start))))
-
-    frames = {}
+    PRED_DIR.mkdir(parents=True, exist_ok=True)
     for part, (a, b) in {"cal": (cal_start, test_start), "test": (test_start, test_end)}.items():
         df = predict_window(p, fb, model, eval_origins(p, a, b))
         df["size_bucket"] = df.zone_id.map(bucket)
         df["mase_scale"] = df.zone_id.map(ms)
-        frames[part] = df
-    cal, test = frames["cal"], frames["test"]
-    for d in (cal, test):
-        d["q10"], d["q90"] = d.q10_raw, d.q90_raw
-    cqr = MondrianCQR(alpha=1 - SETTINGS.forecast.coverage_target).fit(cal, bank)
-    test = cqr.apply(test)
-    test["fold"] = name
-    PRED_DIR.mkdir(parents=True, exist_ok=True)
-    keep = ["fold", "origin", "target", "zone_id", "h", "y", "naive", "q10_raw", "q50", "q90_raw",
-            "q10", "q90", "s", "scale", "special", "event", "hband", "size_bucket", "mase_scale"]
-    test[keep].to_parquet(PRED_DIR / f"lgbm_{name}.parquet", index=False)
+        df["fold"] = name
+        df.to_parquet(raw_path(name, part), index=False)
+    model.feature_importance().to_csv(REPORTS / f"lgbm_importance_{name}.csv")
     if name == "holdout":
         model.save(MODELS / "lgbm_holdout")
+    return f"[{name}] trained in {time.time() - t0:.0f}s"
+
+
+def calibrate_fold(name: str, bank: pd.DataFrame | None) -> pd.DataFrame:
+    """Conformal calibration for one fold. Returns its special-day scores for later folds."""
+    cal, test = (pd.read_parquet(raw_path(name, part)).assign(
+        q10=lambda d: d.q10_raw, q90=lambda d: d.q90_raw) for part in ("cal", "test"))
+    cqr = MondrianCQR(alpha=1 - SETTINGS.forecast.coverage_target).fit(cal, bank)
+    test = cqr.apply(test)
+    test.to_parquet(PRED_DIR / f"lgbm_{name}.parquet", index=False)
+    if name == "holdout":
         cqr.table().to_csv(MODELS / "lgbm_holdout" / "conformal.csv", index=False)
-    # Out-of-sample special-day scores for later folds' calibration.
-    new_bank = test[test.special == 1].assign(q10=lambda d: d.q10_raw, q90=lambda d: d.q90_raw)
-    print(f"[{name}] test {test_start.date()}..{test_end.date()} rows={len(test):,} "
+    print(f"[{name}] test {test.target.min():%Y-%m-%d}..{test.target.max():%Y-%m-%d} "
+          f"rows={len(test):,} "
           f"wape lgbm={np.abs(test.y - test.q50).sum() / test.y.sum():.4f} "
           f"naive={np.abs(test.y - test.naive).sum() / test.y.sum():.4f} "
-          f"cov80={((test.y >= test.q10) & (test.y <= test.q90)).mean():.3f} "
-          f"({time.time() - t0:.0f}s)", flush=True)
-    return {"bank": new_bank[["y", "q10", "q90", "s", "size_bucket", "hband"]],
-            "importance": model.feature_importance()}
+          f"cov80={((test.y >= test.q10) & (test.y <= test.q90)).mean():.3f}", flush=True)
+    new = test[test.special == 1].assign(q10=lambda d: d.q10_raw, q90=lambda d: d.q90_raw)
+    return new[["y", "q10", "q90", "s", "size_bucket", "hband"]]
+
+
+def train_folds(folds: list[tuple[str, pd.Timestamp]], jobs: int) -> None:
+    threads = max((os.cpu_count() - 2) // jobs, 1)
+    with ProcessPoolExecutor(jobs) as ex:
+        futs = [ex.submit(train_fold, n, s, s + pd.Timedelta(weeks=FOLD_WEEKS), threads)
+                for n, s in folds]
+        for f in as_completed(futs):
+            print(f.result(), flush=True)
 
 
 def report(names: list[str], tag: str) -> dict:
@@ -166,30 +189,28 @@ def report(names: list[str], tag: str) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--holdout", action="store_true")
+    ap.add_argument("--calibrate-only", action="store_true")
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--jobs", type=int, default=3)
     a = ap.parse_args()
-    p = load_panel("hourly")
-    rng = np.random.default_rng(SETTINGS.seed)
-    bank = None
-    folds = fold_starts()
-    names = []
-    for name, start in folds:
-        if a.only and name not in a.only:
-            continue
-        r = run_fold(p, name, start, start + pd.Timedelta(weeks=FOLD_WEEKS), bank, rng)
-        bank = r["bank"] if bank is None else pd.concat([bank, r["bank"]])
-        names.append(name)
-        r["importance"].to_csv(REPORTS / f"lgbm_importance_{name}.csv")
-    if names:
-        report(names, "backtest")
     if a.holdout:
-        if bank is None:  # rebuild the special-day bank from saved fold predictions
-            parts = [pd.read_parquet(PRED_DIR / f"lgbm_{n}.parquet") for n, _ in folds]
-            bank = pd.concat(parts).query("special == 1").assign(
-                q10=lambda d: d.q10_raw, q90=lambda d: d.q90_raw)
         hs = holdout_start()
-        run_fold(p, "holdout", hs, p.slots[-1] + pd.Timedelta(hours=1), bank, rng)
+        end = load_panel("hourly").slots[-1] + pd.Timedelta(hours=1)
+        print(train_fold("holdout", hs, end))
+        bank = pd.concat([pd.read_parquet(PRED_DIR / f"lgbm_{n}.parquet") for n, _ in fold_starts()])
+        bank = bank[bank.special == 1].assign(q10=lambda d: d.q10_raw, q90=lambda d: d.q90_raw)
+        calibrate_fold("holdout", bank)
         report(["holdout"], "holdout")
+        return
+    folds = [f for f in fold_starts() if not a.only or f[0] in a.only]
+    if not a.calibrate_only:
+        train_folds(folds, a.jobs)
+    bank = None
+    for name, _ in folds:
+        new = calibrate_fold(name, bank)
+        bank = new if bank is None else pd.concat([bank, new])
+    # A partial run must not overwrite the full report.
+    report([n for n, _ in folds], "backtest" if not a.only else "partial")
 
 
 if __name__ == "__main__":

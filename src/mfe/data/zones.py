@@ -19,7 +19,7 @@ import geopandas as gpd
 import h3
 import numpy as np
 import pandas as pd
-from shapely.geometry import Point, mapping
+from shapely.geometry import mapping
 
 from mfe.config import H3_RES, PROCESSED, RAW
 
@@ -173,14 +173,6 @@ def build() -> pd.DataFrame:
     print(f"zones: {len(z)}  h3 cells: {len(cells)}  neighbour pairs: {len(nb)}  "
           f"CRZ zones: {z.in_crz.sum()}  border zones: {z.crz_border.sum()}")
     return z
-
-
-def load_zones() -> pd.DataFrame:
-    return pd.read_parquet(PROCESSED / "zones.parquet")
-
-
-def load_neighbors() -> pd.DataFrame:
-    return pd.read_parquet(PROCESSED / "zone_neighbors.parquet")
 
 
 if __name__ == "__main__":
