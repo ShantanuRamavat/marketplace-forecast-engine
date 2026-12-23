@@ -15,6 +15,9 @@ from mfe.forecast.data import holdout_start
 
 MODEL = "claude-opus-5-6"
 MAX_TURNS = 12
+# USD per million tokens: input, 5-minute cache write, cache read, output.
+# https://platform.claude.com/docs/en/about-claude/pricing, read 2026-12-23.
+PRICES = {"claude-opus-5-6": (4.0, 5.0, 0.20, 20.0)}
 
 SCOPE = f"""You answer questions for the operations team of a ride and delivery marketplace in New York City.
 
@@ -33,8 +36,15 @@ class Result:
     answer: str | None                       # number as text, "REFUSE", or None
     calls: list[dict] = field(default_factory=list)
     stop_reason: str = ""
-    input_tokens: int = 0
+    input_tokens: int = 0                    # not cached
     output_tokens: int = 0
+    cache_write_tokens: int = 0
+    cache_read_tokens: int = 0
+
+    def cost(self, model: str = MODEL) -> float:
+        """Estimated USD at list prices. A fallback model may be billed at its own rate."""
+        n = (self.input_tokens, self.cache_write_tokens, self.cache_read_tokens, self.output_tokens)
+        return sum(a * b for a, b in zip(n, PRICES[model])) / 1e6
 
 
 def parse_answer(text: str) -> str | None:
@@ -59,6 +69,10 @@ def ask(client, question: str, use_tools: bool = True, model: str = MODEL, effor
         res.stop_reason = r.stop_reason
         res.input_tokens += r.usage.input_tokens
         res.output_tokens += r.usage.output_tokens
+        res.cache_write_tokens += getattr(r.usage, "cache_creation_input_tokens", None) or 0
+        res.cache_read_tokens += getattr(r.usage, "cache_read_input_tokens", None) or 0
+        if r.stop_reason == "schema_enforcement_failed":
+            continue            # a tool call missed its schema: drop the response and ask again
         if r.stop_reason != "tool_use":
             break
         messages.append({"role": "assistant", "content": r.content})

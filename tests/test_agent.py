@@ -173,3 +173,46 @@ def test_scoring_end_to_end(fake_data):
     c = FakeClient([reply("end_turn", text("ANSWER: 1"))] * 3)
     s = evaluate.evaluate(c, items, False, workers=1)["summary"]
     assert s["correct_answers"] == 0 and "tools" not in c.requests[0]
+
+
+ITEMS = [{"id": f"{k}-{i}", "kind": k, "question": f"{k}{i}", "answer": 5.0, "tools": []}
+         for k in ("sql", "forecast") for i in range(3)]
+
+
+def test_cost_counts_cached_tokens_and_a_schema_failure_is_asked_again(fake_data):
+    u = NS(input_tokens=1000, output_tokens=100, cache_creation_input_tokens=2000, cache_read_input_tokens=5000)
+    bad, good = reply("schema_enforcement_failed", use("a", "run_sql", query="x")), reply("end_turn", text("ANSWER: 5"))
+    bad.usage = good.usage = u
+    c = FakeClient([bad, good])
+    r = ops_agent.ask(c, "q")
+    assert r.answer == "5" and r.calls == [] and len(c.requests[1]["messages"]) == 1
+    assert r.cost() == pytest.approx(2 * (1000 * 4 + 2000 * 5 + 5000 * 0.2 + 100 * 20) / 1e6)
+
+
+def test_trial_answers_are_reused_and_cover_every_kind(tmp_path, capsys):
+    assert [x["id"] for x in evaluate.spread(ITEMS, 3)] == ["sql-0", "forecast-0", "sql-1"]
+    log = tmp_path / "p.jsonl"
+    ok = reply("end_turn", text("ANSWER: 5"))
+    trial = FakeClient([ok] * 4)
+    evaluate.run_paid(trial, ITEMS, 2, evaluate.Ledger(log))
+    assert len(trial.requests) == 4 and "trial only" in capsys.readouterr().out
+    full = FakeClient([ok] * 8)                             # 6 questions twice, minus the 4 already paid
+    res = evaluate.run_paid(full, ITEMS, None, evaluate.Ledger(log))
+    assert len(full.requests) == 8 and res["with_tools"]["summary"]["questions"] == 6
+    changed = {**ITEMS[0], "question": "other"}
+    assert evaluate.Ledger.key(changed, True) not in evaluate.Ledger(log).done
+
+
+def test_spending_cap_and_errors_stop_the_run_but_keep_paid_answers(tmp_path):
+    log = tmp_path / "p.jsonl"
+    c = FakeClient([reply("end_turn", text("ANSWER: 5"))] * 6)
+    with pytest.raises(evaluate.BudgetReached):
+        evaluate.evaluate(c, ITEMS, True, workers=1, ledger=evaluate.Ledger(log, max_usd=1e-9))
+    assert len(c.requests) == 1 and len(evaluate.Ledger(log).done) == 1
+
+    def fail(_):
+        raise ConnectionError("down")
+    c = FakeClient([reply("end_turn", text("ANSWER: 5")), fail] + [reply("end_turn", text("ANSWER: 5"))] * 4)
+    with pytest.raises(ConnectionError):
+        evaluate.evaluate(c, ITEMS, True, workers=1, ledger=evaluate.Ledger(log))
+    assert len(evaluate.Ledger(log).done) >= 2
