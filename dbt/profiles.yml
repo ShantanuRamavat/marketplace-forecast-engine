@@ -1,0 +1,21 @@
+# Local runs use DuckDB as a stand-in for BigQuery; the SQL is shared through
+# adapter-dispatched macros in macros/. Set DBT_PROFILES_DIR to this folder.
+mfe:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: ../data/warehouse.duckdb
+      threads: 8
+      settings:
+        memory_limit: "10GB"
+        temp_directory: "../.tmp/duckdb"
+        preserve_insertion_order: false
+    bq:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT', 'your-gcp-project') }}"
+      dataset: mfe
+      location: US
+      threads: 8
+      maximum_bytes_billed: 200000000000   # 200 GB budget cap per query

@@ -1,0 +1,32 @@
+# Environments and caches (all kept on the D drive, never committed)
+.venv/
+.cache/
+.tmp/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Data and generated artifacts (17 GB raw trips; rebuild with the pipeline)
+/data/
+/mlruns/
+/models/
+*.duckdb
+*.duckdb.wal
+
+# dbt build output
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+
+# Dashboard
+dashboard/node_modules/
+dashboard/dist/
+
+# Secrets
+.env
+*.key
+credentials*.json
+
+# Private planning document (not for the public repo)
+Project 1 Marketplace forecast-then-optimize engine.docx

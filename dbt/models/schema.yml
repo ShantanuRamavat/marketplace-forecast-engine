@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: stg_trips
+    description: Completed trips in the window with quality flags. Served demand, not requests.
+  - name: stg_trips_clean
+    description: Trips that pass the quality rules.
+
+  - name: dim_zones
+    columns:
+      - name: zone_id
+        tests: [unique, not_null]
+      - name: borough
+        tests: [not_null]
+
+  - name: fct_zone_hour_demand
+    description: Zone x hour completed-trip counts, zero-filled.
+    tests:
+      - unique_combination: {arguments: {columns: [zone_id, hour_ts]}}
+      - complete_grid: {arguments: {zone_col: zone_id, time_col: hour_ts}}
+    columns:
+      - name: zone_id
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_zones'), field: zone_id}}
+      - name: hour_ts
+        tests: [not_null]
+      - name: trips
+        tests:
+          - not_null
+          - share_below: {arguments: {condition: "trips < 0", max_share: 0}}
+
+  - name: fct_zone_15min_demand
+    tests:
+      - unique_combination: {arguments: {columns: [zone_id, slot_ts]}}
+      - complete_grid: {arguments: {zone_col: zone_id, time_col: slot_ts}}
+
+  - name: fct_zone_pair_travel
+    tests:
+      - unique_combination: {arguments: {columns: [pu_zone, do_zone, hour_of_day]}}
+      - share_below: {arguments: {condition: "median_minutes <= 0", max_share: 0}}
+
+  - name: fct_driver_pay_rates
+    tests:
+      - unique_combination: {arguments: {columns: [zone_id, month, hour_of_day]}}
+
+  - name: qa_trip_quality
+    description: Per-file data quality summary.
+    tests:
+      - share_below:
+          arguments:
+            condition: "n_duplicates * 1.0 / n_rows > {{ var('max_duplicate_share') }}"
+            max_share: 0
+      - share_below:
+          arguments:
+            condition: "n_bad_time * 1.0 / n_rows > {{ var('max_impossible_time_share') }}"
+            max_share: 0
+      - share_below:
+          arguments:
+            condition: "n_missing_zone * 1.0 / n_rows > {{ var('max_missing_zone_share') }}"
+            max_share: 0
+    columns:
+      - name: source_file
+        tests: [unique, not_null]

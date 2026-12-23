@@ -1,0 +1,11 @@
+version: 2
+sources:
+  - name: tlc
+    description: >
+      Raw NYC TLC high-volume for-hire trip records (Uber, Lyft). On BigQuery the
+      table is loaded by infra/bigquery/load_tlc.py, partitioned by
+      DATE(request_datetime) and clustered by PULocationID. On DuckDB the same
+      rows are read straight from the monthly Parquet files (macros/trips.sql).
+    schema: raw
+    tables:
+      - name: fhvhv_trips
