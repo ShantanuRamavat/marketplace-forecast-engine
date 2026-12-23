@@ -1,0 +1,14 @@
+{
+  "tuned_on": [
+    "roll1",
+    "roll2",
+    "roll3"
+  ],
+  "params": {
+    "decay": 0.6,
+    "k_borough": 500,
+    "k_zone": 200,
+    "fade": 0.9,
+    "strength": 0.7
+  }
+}

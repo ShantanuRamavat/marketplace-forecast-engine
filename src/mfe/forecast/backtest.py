@@ -145,8 +145,11 @@ def train_folds(folds: list[tuple[str, pd.Timestamp]], jobs: int) -> None:
 
 
 def report(names: list[str], tag: str) -> dict:
-    df = pd.concat([pd.read_parquet(PRED_DIR / f"lgbm_{n}.parquet") for n in names])
-    naive = df.assign(q50=df.naive)[["y", "q50", "mase_scale"]]
+    cols = ["fold", "zone_id", "h", "y", "naive", "q10_raw", "q50", "q90_raw", "q10", "q90",
+            "special", "event", "size_bucket", "mase_scale"]
+    df = pd.concat([pd.read_parquet(PRED_DIR / f"lgbm_{n}.parquet", columns=cols) for n in names],
+                   ignore_index=True)
+    naive = df.assign(q50=df.naive).drop(columns=["q10", "q90"])
     raw = df.assign(q10=df.q10_raw, q90=df.q90_raw)
     out = {
         "rows": len(df),
@@ -167,7 +170,7 @@ def report(names: list[str], tag: str) -> dict:
     # Coverage per zone: how many zones are far from 80%?
     zc = df.groupby(["zone_id", "size_bucket"]).apply(
         lambda g: ((g.y >= g.q10) & (g.y <= g.q90)).mean()).rename("cov").reset_index()
-    tables["zone_coverage"] = zc.groupby("size_bucket").cov.describe(
+    tables["zone_coverage"] = zc.groupby("size_bucket")["cov"].describe(
         percentiles=[0.1, 0.5, 0.9]).reset_index()
     out["by"] = {k: v.to_dict(orient="records") for k, v in tables.items()}
     o = out["overall"]
@@ -192,11 +195,12 @@ def main() -> None:
     ap.add_argument("--calibrate-only", action="store_true")
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--jobs", type=int, default=3)
+    ap.add_argument("--threads", type=int, default=14, help="CPU threads for the holdout run")
     a = ap.parse_args()
     if a.holdout:
         hs = holdout_start()
         end = load_panel("hourly").slots[-1] + pd.Timedelta(hours=1)
-        print(train_fold("holdout", hs, end))
+        print(train_fold("holdout", hs, end, a.threads))
         bank = pd.concat([pd.read_parquet(PRED_DIR / f"lgbm_{n}.parquet") for n, _ in fold_starts()])
         bank = bank[bank.special == 1].assign(q10=lambda d: d.q10_raw, q90=lambda d: d.q90_raw)
         calibrate_fold("holdout", bank)

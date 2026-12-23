@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from mfe.optimize.bundling import (Instance, PayRates, exact, greedy, make_plan, route_stats, routing,
-                                   solo)
+from mfe.optimize.bundling import (Instance, PayRates, exact, exact_small, greedy, make_plan,
+                                   route_stats, routing, solo)
 
 RATES = PayRates(4.0, 0.9, 0.4)
 
@@ -42,9 +42,10 @@ def brute_force(inst):
 def test_exact_matches_brute_force(seed):
     inst = random_instance(seed)
     assert np.isclose(exact(inst).cost, brute_force(inst), atol=0.01)
+    assert np.isclose(exact_small(inst).cost, exact(inst).cost, atol=0.01)
 
 
-@pytest.mark.parametrize("solver", [solo, greedy, exact, routing])
+@pytest.mark.parametrize("solver", [solo, greedy, exact, exact_small, routing])
 def test_plans_are_feasible_and_ordered(solver):
     for seed in range(4):
         inst = random_instance(seed, n=10, capacity=4)

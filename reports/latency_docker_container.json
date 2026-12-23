@@ -1,0 +1,81 @@
+{
+  "label": "docker_container",
+  "slo": {
+    "p95_ms": 50,
+    "p50_ms": 25,
+    "error_rate_max": 0.001
+  },
+  "feature_store": "redis",
+  "model_version": "v2",
+  "note": "client and server on the same laptop",
+  "forecast": [
+    {
+      "clients": 1,
+      "requests": 1556,
+      "errors": 0,
+      "rps": 194.47275436710015,
+      "p50_ms": 5.068999999821244,
+      "p95_ms": 6.022299999585812,
+      "p99_ms": 6.499435000250743,
+      "max_ms": 7.674800000131654,
+      "served_by": {
+        "model": 1556
+      },
+      "fallback_share": 0.0,
+      "meets_p95_target": true
+    },
+    {
+      "clients": 4,
+      "requests": 2703,
+      "errors": 0,
+      "rps": 337.6227029945879,
+      "p50_ms": 11.618999999882362,
+      "p95_ms": 15.27562000046601,
+      "p99_ms": 17.261627999996563,
+      "max_ms": 40.46740000012505,
+      "served_by": {
+        "model": 2703
+      },
+      "fallback_share": 0.0,
+      "meets_p95_target": true
+    },
+    {
+      "clients": 8,
+      "requests": 2619,
+      "errors": 0,
+      "rps": 326.8204592153059,
+      "p50_ms": 23.981199999980163,
+      "p95_ms": 31.586440000137372,
+      "p99_ms": 38.89623800047052,
+      "max_ms": 65.59290000041074,
+      "served_by": {
+        "model": 2619
+      },
+      "fallback_share": 0.0,
+      "meets_p95_target": true
+    }
+  ],
+  "pay": [
+    {
+      "clients": 1,
+      "requests": 1248,
+      "errors": 0,
+      "rps": 311.8365898310125,
+      "p50_ms": 3.14105000006748,
+      "p95_ms": 3.6646700002165735,
+      "p99_ms": 4.073991999775899,
+      "max_ms": 28.62749999985681
+    },
+    {
+      "clients": 4,
+      "requests": 2271,
+      "errors": 0,
+      "rps": 567.005238619117,
+      "p50_ms": 6.90649999978632,
+      "p95_ms": 8.996250000109285,
+      "p99_ms": 10.699649999787667,
+      "max_ms": 34.31950000049255
+    }
+  ],
+  "machine_cpu_percent_before": 5.6
+}

@@ -1,0 +1,479 @@
+{
+  "window": [
+    "2026-08-09 00:00:00",
+    "2026-09-05 18:00:00"
+  ],
+  "rows": 688008,
+  "production": "v1",
+  "naive_wape": 0.1482864006640527,
+  "gate": {
+    "v2-damaged": {
+      "passed": false,
+      "failed_checks": [
+        "wape ratio overall",
+        "wape ratio size_bucket=large(50+/h)",
+        "wape ratio airport=1",
+        "coverage airport=1",
+        "wape ratio in_crz=0",
+        "wape ratio weekend=0",
+        "wape ratio weekend=1",
+        "wape ratio hband=h01-06",
+        "wape ratio hband=h07-12",
+        "wape ratio hband=h13-24"
+      ],
+      "candidate": {
+        "n": 688008,
+        "wape": 0.13165875983509814,
+        "coverage80": 0.8040124533435657
+      },
+      "production": {
+        "n": 688008,
+        "wape": 0.11861017237633757,
+        "coverage80": 0.8426500854641225
+      },
+      "checks": [
+        {
+          "check": "wape ratio overall",
+          "value": 1.11,
+          "limit": 1.005,
+          "passed": false
+        },
+        {
+          "check": "coverage overall",
+          "value": 0.804,
+          "limit": "0.75-0.85",
+          "passed": true
+        },
+        {
+          "check": "wape ratio size_bucket=large(50+/h)",
+          "value": 1.123,
+          "limit": 1.03,
+          "passed": false
+        },
+        {
+          "check": "coverage size_bucket=large(50+/h)",
+          "value": 0.8066,
+          "limit": "0.70-0.90",
+          "passed": true
+        },
+        {
+          "check": "wape ratio size_bucket=medium(10-50/h)",
+          "value": 0.994,
+          "limit": 1.03,
+          "passed": true
+        },
+        {
+          "check": "coverage size_bucket=medium(10-50/h)",
+          "value": 0.7927,
+          "limit": "0.70-0.90",
+          "passed": true
+        },
+        {
+          "check": "wape ratio size_bucket=small(1-10/h)",
+          "value": 0.9932,
+          "limit": 1.03,
+          "passed": true
+        },
+        {
+          "check": "coverage size_bucket=small(1-10/h)",
+          "value": 0.8054,
+          "limit": "0.70-0.90",
+          "passed": true
+        },
+        {
+          "check": "wape ratio size_bucket=tiny(<1/h)",
+          "value": 0.9346,
+          "limit": 1.03,
+          "passed": true
+        },
+        {
+          "check": "coverage size_bucket=tiny(<1/h)",
+          "value": 0.8113,
+          "limit": "0.70-0.90",
+          "passed": true
+        },
+        {
+          "check": "wape ratio airport=0",
+          "value": 0.9929,
+          "limit": 1.03,
+          "passed": true
+        },
+        {
+          "check": "coverage airport=0",
+          "value": 0.8079,
+          "limit": "0.70-0.90",
+          "passed": true
+        },
+        {
+          "check": "wape ratio airport=1",
+          "value": 3.0339,
+          "limit": 1.03,
+          "passed": false
+        },
+        {
+          "check": "coverage airport=1",
+          "value": 0.4693,
+          "limit": "0.70-0.90",
+          "passed": false
+        },
+        {
+          "check": "wape ratio in_crz=0",
+          "value": 1.1442,
+          "limit": 1.03,
+          "passed": false
+        },
+        {
+          "check": "coverage in_crz=0",
+          "value": 0.8038,
+          "limit": "0.70-0.90",
+          "passed": true
+        },
+        {
+          "check": "wape ratio in_crz=1",
+          "value": 0.9972,
+          "limit": 1.03,
+          "passed": true
+        },
+        {
+          "check": "coverage in_crz=1",
+          "value": 0.8054,
+          "limit": "0.70-0.90",
+          "passed": true
+        },
+        {
+          "check": "wape ratio weekend=0",
+          "value": 1.1091,
+          "limit": 1.03,
+          "passed": false
+        },
+        {
+          "check": "coverage weekend=0",
+          "value": 0.7986,
+          "limit": "0.70-0.90",
+          "passed": true
+        },
+        {
+          "check": "wape ratio weekend=1",
+          "value": 1.1124,
+          "limit": 1.03,
+          "passed": false
+        },
+        {
+          "check": "coverage weekend=1",
+          "value": 0.819,
+          "limit": "0.70-0.90",
+          "passed": true
+        },
+        {
+          "check": "wape ratio hband=h01-06",
+          "value": 1.1125,
+          "limit": 1.03,
+          "passed": false
+        },
+        {
+          "check": "coverage hband=h01-06",
+          "value": 0.8028,
+          "limit": "0.70-0.90",
+          "passed": true
+        },
+        {
+          "check": "wape ratio hband=h07-12",
+          "value": 1.1094,
+          "limit": 1.03,
+          "passed": false
+        },
+        {
+          "check": "coverage hband=h07-12",
+          "value": 0.8037,
+          "limit": "0.70-0.90",
+          "passed": true
+        },
+        {
+          "check": "wape ratio hband=h13-24",
+          "value": 1.1091,
+          "limit": 1.03,
+          "passed": false
+        },
+        {
+          "check": "coverage hband=h13-24",
+          "value": 0.8048,
+          "limit": "0.70-0.90",
+          "passed": true
+        }
+      ],
+      "trained_on": {
+        "train_start": "2026-01-11",
+        "train_end": "2026-07-12",
+        "params": {
+          "weeks": 26,
+          "trees": 250,
+          "num_leaves": 63,
+          "origin_step": 7,
+          "k_horizons": 2,
+          "damage": "airport_units"
+        }
+      },
+      "mean_abs_difference_from_production": 4.567919771456786
+    },
+    "v2": {
+      "passed": true,
+      "failed_checks": [],
+      "candidate": {
+        "n": 688008,
+        "wape": 0.11754206104327403,
+        "coverage80": 0.8053423797397705
+      },
+      "production": {
+        "n": 688008,
+        "wape": 0.11861017237633757,
+        "coverage80": 0.8426500854641225
+      },
+      "checks": [
+        {
+          "check": "wape ratio overall",
+          "value": 0.991,
+          "limit": 1.005,
+          "passed": true
+        },
+        {
+          "check": "coverage overall",
+          "value": 0.8053,
+          "limit": "0.75-0.85",
+          "passed": true
+        },
+        {
+          "check": "wape ratio size_bucket=large(50+/h)",
+          "value": 0.9908,
+          "limit": 1.03,
+          "passed": true
+        },
+        {
+          "check": "coverage size_bucket=large(50+/h)",
+          "value": 0.8062,
+          "limit": "0.70-0.90",
+          "passed": true
+        },
+        {
+          "check": "wape ratio size_bucket=medium(10-50/h)",
+          "value": 0.993,
+          "limit": 1.03,
+          "passed": true
+        },
+        {
+          "check": "coverage size_bucket=medium(10-50/h)",
+          "value": 0.7922,
+          "limit": "0.70-0.90",
+          "passed": true
+        },
+        {
+          "check": "wape ratio size_bucket=small(1-10/h)",
+          "value": 0.9898,
+          "limit": 1.03,
+          "passed": true
+        },
+        {
+          "check": "coverage size_bucket=small(1-10/h)",
+          "value": 0.8053,
+          "limit": "0.70-0.90",
+          "passed": true
+        },
+        {
+          "check": "wape ratio size_bucket=tiny(<1/h)",
+          "value": 0.9819,
+          "limit": 1.03,
+          "passed": true
+        },
+        {
+          "check": "coverage size_bucket=tiny(<1/h)",
+          "value": 0.876,
+          "limit": "0.70-0.90",
+          "passed": true
+        },
+        {
+          "check": "wape ratio airport=0",
+          "value": 0.9902,
+          "limit": 1.03,
+          "passed": true
+        },
+        {
+          "check": "coverage airport=0",
+          "value": 0.8046,
+          "limit": "0.70-0.90",
+          "passed": true
+        },
+        {
+          "check": "wape ratio airport=1",
+          "value": 1.0047,
+          "limit": 1.03,
+          "passed": true
+        },
+        {
+          "check": "coverage airport=1",
+          "value": 0.8723,
+          "limit": "0.70-0.90",
+          "passed": true
+        },
+        {
+          "check": "wape ratio in_crz=0",
+          "value": 0.992,
+          "limit": 1.03,
+          "passed": true
+        },
+        {
+          "check": "coverage in_crz=0",
+          "value": 0.8064,
+          "limit": "0.70-0.90",
+          "passed": true
+        },
+        {
+          "check": "wape ratio in_crz=1",
+          "value": 0.9875,
+          "limit": 1.03,
+          "passed": true
+        },
+        {
+          "check": "coverage in_crz=1",
+          "value": 0.7989,
+          "limit": "0.70-0.90",
+          "passed": true
+        },
+        {
+          "check": "wape ratio weekend=0",
+          "value": 0.9892,
+          "limit": 1.03,
+          "passed": true
+        },
+        {
+          "check": "coverage weekend=0",
+          "value": 0.7998,
+          "limit": "0.70-0.90",
+          "passed": true
+        },
+        {
+          "check": "wape ratio weekend=1",
+          "value": 0.9956,
+          "limit": 1.03,
+          "passed": true
+        },
+        {
+          "check": "coverage weekend=1",
+          "value": 0.8206,
+          "limit": "0.70-0.90",
+          "passed": true
+        },
+        {
+          "check": "wape ratio hband=h01-06",
+          "value": 0.9929,
+          "limit": 1.03,
+          "passed": true
+        },
+        {
+          "check": "coverage hband=h01-06",
+          "value": 0.8043,
+          "limit": "0.70-0.90",
+          "passed": true
+        },
+        {
+          "check": "wape ratio hband=h07-12",
+          "value": 0.9909,
+          "limit": 1.03,
+          "passed": true
+        },
+        {
+          "check": "coverage hband=h07-12",
+          "value": 0.8045,
+          "limit": "0.70-0.90",
+          "passed": true
+        },
+        {
+          "check": "wape ratio hband=h13-24",
+          "value": 0.9901,
+          "limit": 1.03,
+          "passed": true
+        },
+        {
+          "check": "coverage hband=h13-24",
+          "value": 0.8063,
+          "limit": "0.70-0.90",
+          "passed": true
+        }
+      ],
+      "trained_on": {
+        "train_start": "2026-01-11",
+        "train_end": "2026-07-12",
+        "params": {
+          "weeks": 26,
+          "trees": 250,
+          "num_leaves": 63,
+          "origin_step": 7,
+          "k_horizons": 2,
+          "damage": "none"
+        }
+      },
+      "mean_abs_difference_from_production": 2.7191801728991316
+    }
+  },
+  "stages_after": {
+    "production": "v2",
+    "shadow": null,
+    "archived": [
+      "v1"
+    ]
+  },
+  "monitoring": {
+    "real_last_14_days": {
+      "retrain": true,
+      "reasons": [
+        "schedule: model is 83 days old (limit 28)",
+        "drift: PSI of mean_week is 0.63 (limit 0.25)"
+      ],
+      "max_psi": 0.6277,
+      "max_psi_feature": "mean_week",
+      "coverage80": 0.8486361634053603
+    },
+    "real_ignoring_age": {
+      "retrain": true,
+      "reasons": [
+        "drift: PSI of mean_week is 0.63 (limit 0.25)"
+      ],
+      "max_psi": 0.6277,
+      "max_psi_feature": "mean_week",
+      "coverage80": 0.8486361634053603
+    },
+    "psi_by_feature": {
+      "lag0": 0.0972,
+      "lag1": 0.1081,
+      "lag2": 0.0248,
+      "mean_day": 0.0485,
+      "mean_week": 0.6277,
+      "seas1": 0.0158,
+      "seas2": 0.0087,
+      "seas3": 0.0055,
+      "seas4": 0.0084,
+      "seas_mean": 0.0021,
+      "day_ago": 0.0097,
+      "momentum": 0.0719,
+      "nb_lag0": 0.2377,
+      "nb_seas1": 0.0238,
+      "log_scale": 0.0195
+    },
+    "simulated_lag_feed_drops_60pct": {
+      "retrain": true,
+      "reasons": [
+        "drift: PSI of lag0 is 2.94 (limit 0.25)"
+      ],
+      "max_psi": 2.9377,
+      "max_psi_feature": "lag0",
+      "coverage80": null
+    },
+    "simulated_demand_jump_60pct": {
+      "retrain": true,
+      "reasons": [
+        "calibration: 80% interval covers 19.4%"
+      ],
+      "max_psi": 0.0,
+      "max_psi_feature": "lag0",
+      "coverage80": 0.19445249466753223
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# CPU-only packages for lint and tests (no PyMC, no GIS stack; CI adds CPU torch).
+numpy>=1.26
+pandas>=2.2,<3
+pyarrow>=15
+scipy>=1.11
+scikit-learn>=1.3
+statsmodels>=0.14
+lightgbm>=4.3
+duckdb>=1.0
+ortools>=9.10
+simpy>=4.1
+h3>=4.0
+matplotlib>=3.8
+fastapi>=0.110
+uvicorn>=0.29
+httpx>=0.27
+pydantic>=2
+prometheus-client>=0.20
+redis>=5
+kafka-python>=2.0
+pyyaml
+sqlglot>=25
+pytest>=8
+ruff>=0.6

@@ -1,0 +1,10 @@
+# NOT RUN: Feast is not installed here. See hourly_features.py.
+project: mfe
+provider: local
+registry: ../.cache/feast/registry.db
+online_store:
+  type: redis
+  connection_string: "localhost:16379"
+offline_store:
+  type: file
+entity_key_serialization_version: 3

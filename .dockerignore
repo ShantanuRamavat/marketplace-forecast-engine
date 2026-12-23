@@ -1,0 +1,7 @@
+# Send only what the image needs: source code and the image's own files.
+*
+!src
+!configs
+!infra/api
+!infra/ci-requirements.txt
+**/__pycache__

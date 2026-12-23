@@ -1,0 +1,194 @@
+{
+  "passed": 6,
+  "completed": 6,
+  "planned": 6,
+  "zones_asked": [
+    161,
+    132,
+    79,
+    1,
+    230
+  ],
+  "note": "Calls are in process (no HTTP). 'injection' says which failures were real.",
+  "tests": [
+    {
+      "id": "slow_store",
+      "failure": "feature store delayed",
+      "injection": "real: CLIENT PAUSE 3000 on the project's Redis container",
+      "passed": true,
+      "expected_source": [
+        "last_good"
+      ],
+      "during": {
+        "sources": [
+          "last_good"
+        ],
+        "valid_forecasts": true,
+        "slowest_call_ms": 33.1,
+        "median_call_ms": 0.5,
+        "reason": "skipped after: redis: TimeoutError: timed out"
+      },
+      "after_recovery": {
+        "sources": [
+          "model"
+        ],
+        "valid_forecasts": true,
+        "slowest_call_ms": 27.1,
+        "median_call_ms": 8.0,
+        "reason": null
+      },
+      "timeout_ms": 30
+    },
+    {
+      "id": "redis_down",
+      "failure": "feature store down",
+      "injection": "real: Redis container stopped, then started",
+      "passed": true,
+      "expected_source": [
+        "last_good"
+      ],
+      "during": {
+        "sources": [
+          "last_good"
+        ],
+        "valid_forecasts": true,
+        "slowest_call_ms": 2.6,
+        "median_call_ms": 0.4,
+        "reason": "skipped after: redis: ConnectionAbortedError: [WinError 10053] An established connection was aborted by the software in your host machine"
+      },
+      "after_recovery": {
+        "sources": [
+          "model"
+        ],
+        "valid_forecasts": true,
+        "slowest_call_ms": 9.2,
+        "median_call_ms": 7.6,
+        "reason": null
+      }
+    },
+    {
+      "id": "corrupt_weather",
+      "failure": "corrupt weather feed",
+      "injection": "simulated: four corrupt payloads sent to refresh",
+      "passed": true,
+      "expected_source": [
+        "last_good"
+      ],
+      "during": {
+        "sources": [
+          "last_good"
+        ],
+        "valid_forecasts": true,
+        "slowest_call_ms": 2.0,
+        "median_call_ms": 0.6,
+        "reason": "weather rejected: need 24 rows with ['temp_c', 'precipitation', 'snowfall', 'wind_kmh']; missing ['snowfall'], rows 24"
+      },
+      "after_recovery": {
+        "sources": [
+          "model"
+        ],
+        "valid_forecasts": true,
+        "slowest_call_ms": 4.5,
+        "median_call_ms": 4.3,
+        "reason": null
+      },
+      "rejected": {
+        "temperature 900 C": "weather rejected: temp_c outside [-35.0, 45.0]: 900.0 to 900.0",
+        "all missing": "weather rejected: precipitation has 24 missing or non-numeric values",
+        "text in wind": "weather rejected: wind_kmh has 24 missing or non-numeric values",
+        "column dropped": "weather rejected: need 24 rows with ['temp_c', 'precipitation', 'snowfall', 'wind_kmh']; missing ['snowfall'], rows 24"
+      },
+      "all_rejected": true
+    },
+    {
+      "id": "missing_model",
+      "failure": "model file missing",
+      "injection": "real file removal, on a copy of the registry",
+      "passed": true,
+      "expected_source": [
+        "last_good"
+      ],
+      "during": {
+        "sources": [
+          "last_good"
+        ],
+        "valid_forecasts": true,
+        "slowest_call_ms": 2.7,
+        "median_call_ms": 0.4,
+        "reason": "model not loaded: LightGBMError: Could not open D:\\Study\\Projects\\Marketplace forecast\\.tmp\\failures\\registry\\v1\\q50.txt"
+      },
+      "after_recovery": {
+        "sources": [
+          "model"
+        ],
+        "valid_forecasts": true,
+        "slowest_call_ms": 5.2,
+        "median_call_ms": 3.9,
+        "reason": null
+      }
+    },
+    {
+      "id": "nothing_left",
+      "failure": "store empty and no saved forecast",
+      "injection": "simulated in process",
+      "passed": true,
+      "expected_source": [
+        "seasonal_naive"
+      ],
+      "during": {
+        "sources": [
+          "seasonal_naive"
+        ],
+        "valid_forecasts": true,
+        "slowest_call_ms": 6.1,
+        "median_call_ms": 5.8,
+        "reason": "skipped after: no features for zone 161"
+      },
+      "after_recovery": {
+        "sources": [
+          "model"
+        ],
+        "valid_forecasts": true,
+        "slowest_call_ms": 5.4,
+        "median_call_ms": 3.0,
+        "reason": null
+      }
+    },
+    {
+      "id": "kafka_down",
+      "failure": "Kafka stopped",
+      "injection": "real: Kafka container stopped, then started",
+      "passed": true,
+      "expected_source": [
+        "model"
+      ],
+      "during": {
+        "sources": [
+          "model"
+        ],
+        "valid_forecasts": true,
+        "slowest_call_ms": 6.3,
+        "median_call_ms": 3.8,
+        "reason": null
+      },
+      "after_recovery": {
+        "sources": [
+          "model"
+        ],
+        "valid_forecasts": true,
+        "slowest_call_ms": 4.6,
+        "median_call_ms": 3.5,
+        "reason": null
+      },
+      "corrections_active_before": true,
+      "broker_reachable_while_stopped": false,
+      "broker_reachable_after_restart": true,
+      "old_corrections_dropped": true,
+      "forecast_without_corrections": [
+        "model"
+      ],
+      "corrections_from": "placeholder factors (1.2)",
+      "seconds": 124.4
+    }
+  ]
+}

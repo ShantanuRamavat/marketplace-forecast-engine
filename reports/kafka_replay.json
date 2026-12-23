@@ -1,0 +1,289 @@
+{
+  "day": "2026-07-18",
+  "runs": [
+    {
+      "broker": "kafka",
+      "topic": "trips-2026-07-18-1798050505",
+      "partitions": 4,
+      "target_speed": "unthrottled",
+      "messages_sent": 811590,
+      "messages_counted": 811590,
+      "redelivered": 0,
+      "hours_closed": 24,
+      "counts_match_source": true,
+      "counts_match_warehouse": true,
+      "producer_seconds": 26.182725699999537,
+      "consumer_seconds": 18.998425400000087,
+      "messages_per_second": 42718.80342251923,
+      "speed_up_vs_real_time": 4547.7453094612565,
+      "batch_lag_ms": {
+        "p50": 197.2283935546875,
+        "p95": 5496.862817382804,
+        "p100": 9618.18359375
+      },
+      "live_updates": [
+        {
+          "hour_closed": 7,
+          "actual_trips": 18761,
+          "morning_forecast": 18262.46479489976,
+          "city_factor_next_hour": 1.0189791623928537,
+          "update_ms": 371.1020999999164
+        },
+        {
+          "hour_closed": 8,
+          "actual_trips": 23241,
+          "morning_forecast": 22311.879444479007,
+          "city_factor_next_hour": 1.02655000945005,
+          "update_ms": 1.7525000002933666
+        },
+        {
+          "hour_closed": 9,
+          "actual_trips": 27981,
+          "morning_forecast": 26617.01579004606,
+          "city_factor_next_hour": 1.0314617317949315,
+          "update_ms": 2.367299999605166
+        },
+        {
+          "hour_closed": 10,
+          "actual_trips": 32677,
+          "morning_forecast": 30068.209728863272,
+          "city_factor_next_hour": 1.0486345379841098,
+          "update_ms": 1.7765000002327724
+        },
+        {
+          "hour_closed": 11,
+          "actual_trips": 45209,
+          "morning_forecast": 32604.608015403523,
+          "city_factor_next_hour": 1.1538435564103302,
+          "update_ms": 1.7657999997027218
+        },
+        {
+          "hour_closed": 12,
+          "actual_trips": 44124,
+          "morning_forecast": 34375.403836790836,
+          "city_factor_next_hour": 1.1717019295173168,
+          "update_ms": 2.5507999998808373
+        },
+        {
+          "hour_closed": 13,
+          "actual_trips": 43620,
+          "morning_forecast": 38863.30359596949,
+          "city_factor_next_hour": 1.1321822501188838,
+          "update_ms": 1.7113999992943718
+        },
+        {
+          "hour_closed": 14,
+          "actual_trips": 38994,
+          "morning_forecast": 40291.13350845322,
+          "city_factor_next_hour": 1.060422847870789,
+          "update_ms": 1.594199999999546
+        },
+        {
+          "hour_closed": 15,
+          "actual_trips": 36383,
+          "morning_forecast": 38633.46862154991,
+          "city_factor_next_hour": 1.0177575409885729,
+          "update_ms": 50.32770000070741
+        },
+        {
+          "hour_closed": 16,
+          "actual_trips": 37691,
+          "morning_forecast": 40557.014597060086,
+          "city_factor_next_hour": 0.9898186287881818,
+          "update_ms": 2.2183000000950415
+        },
+        {
+          "hour_closed": 17,
+          "actual_trips": 37723,
+          "morning_forecast": 40568.12605620764,
+          "city_factor_next_hour": 0.9742811739226416,
+          "update_ms": 119.647100000293
+        },
+        {
+          "hour_closed": 18,
+          "actual_trips": 39795,
+          "morning_forecast": 40871.4078580756,
+          "city_factor_next_hour": 0.9783558046735396,
+          "update_ms": 2.6778000001286273
+        },
+        {
+          "hour_closed": 19,
+          "actual_trips": 51476,
+          "morning_forecast": 41744.74436588056,
+          "city_factor_next_hour": 1.0549365418720442,
+          "update_ms": 1.5566000001854263
+        },
+        {
+          "hour_closed": 20,
+          "actual_trips": 42896,
+          "morning_forecast": 42963.18595157539,
+          "city_factor_next_hour": 1.032858515742788,
+          "update_ms": 2.0864999996774714
+        },
+        {
+          "hour_closed": 21,
+          "actual_trips": 41152,
+          "morning_forecast": 44505.41727964695,
+          "city_factor_next_hour": 0.9983444229974311,
+          "update_ms": 1.7706999997244566
+        },
+        {
+          "hour_closed": 22,
+          "actual_trips": 44610,
+          "morning_forecast": 44161.56953546544,
+          "city_factor_next_hour": 1.0030114925063733,
+          "update_ms": 2.046100000370643
+        },
+        {
+          "hour_closed": 23,
+          "actual_trips": 42460,
+          "morning_forecast": 45330.64586068701,
+          "city_factor_next_hour": 0.9845653702103588,
+          "update_ms": 2.1341000001484645
+        }
+      ]
+    },
+    {
+      "broker": "kafka",
+      "topic": "trips-2026-07-18-1798050600",
+      "partitions": 4,
+      "target_speed": 1440.0,
+      "messages_sent": 811590,
+      "messages_counted": 811590,
+      "redelivered": 0,
+      "hours_closed": 24,
+      "counts_match_source": true,
+      "counts_match_warehouse": true,
+      "producer_seconds": 60.078833399999894,
+      "consumer_seconds": 54.20580969999992,
+      "messages_per_second": 14972.380349850235,
+      "speed_up_vs_real_time": 1593.9250880704053,
+      "batch_lag_ms": {
+        "p50": 42.7340087890625,
+        "p95": 121.57666015625,
+        "p100": 11886.6396484375
+      },
+      "live_updates": [
+        {
+          "hour_closed": 7,
+          "actual_trips": 18761,
+          "morning_forecast": 18262.46479489976,
+          "city_factor_next_hour": 1.0189791623928537,
+          "update_ms": 1.7787999995562132
+        },
+        {
+          "hour_closed": 8,
+          "actual_trips": 23241,
+          "morning_forecast": 22311.879444479007,
+          "city_factor_next_hour": 1.02655000945005,
+          "update_ms": 1.8992999994225102
+        },
+        {
+          "hour_closed": 9,
+          "actual_trips": 27981,
+          "morning_forecast": 26617.01579004606,
+          "city_factor_next_hour": 1.0314617317949315,
+          "update_ms": 1.9778000005317153
+        },
+        {
+          "hour_closed": 10,
+          "actual_trips": 32677,
+          "morning_forecast": 30068.209728863272,
+          "city_factor_next_hour": 1.0486345379841098,
+          "update_ms": 2.0060000006196788
+        },
+        {
+          "hour_closed": 11,
+          "actual_trips": 45209,
+          "morning_forecast": 32604.608015403523,
+          "city_factor_next_hour": 1.1538435564103302,
+          "update_ms": 1.5154000002439716
+        },
+        {
+          "hour_closed": 12,
+          "actual_trips": 44124,
+          "morning_forecast": 34375.403836790836,
+          "city_factor_next_hour": 1.1717019295173168,
+          "update_ms": 1.7231000001629582
+        },
+        {
+          "hour_closed": 13,
+          "actual_trips": 43620,
+          "morning_forecast": 38863.30359596949,
+          "city_factor_next_hour": 1.1321822501188838,
+          "update_ms": 1.6765000000305008
+        },
+        {
+          "hour_closed": 14,
+          "actual_trips": 38994,
+          "morning_forecast": 40291.13350845322,
+          "city_factor_next_hour": 1.060422847870789,
+          "update_ms": 1.4565000001312
+        },
+        {
+          "hour_closed": 15,
+          "actual_trips": 36383,
+          "morning_forecast": 38633.46862154991,
+          "city_factor_next_hour": 1.0177575409885729,
+          "update_ms": 1.6317999998136656
+        },
+        {
+          "hour_closed": 16,
+          "actual_trips": 37691,
+          "morning_forecast": 40557.014597060086,
+          "city_factor_next_hour": 0.9898186287881818,
+          "update_ms": 1.8528000000515021
+        },
+        {
+          "hour_closed": 17,
+          "actual_trips": 37723,
+          "morning_forecast": 40568.12605620764,
+          "city_factor_next_hour": 0.9742811739226416,
+          "update_ms": 1.9108000005871872
+        },
+        {
+          "hour_closed": 18,
+          "actual_trips": 39795,
+          "morning_forecast": 40871.4078580756,
+          "city_factor_next_hour": 0.9783558046735396,
+          "update_ms": 1.758700000209501
+        },
+        {
+          "hour_closed": 19,
+          "actual_trips": 51476,
+          "morning_forecast": 41744.74436588056,
+          "city_factor_next_hour": 1.0549365418720442,
+          "update_ms": 2.5593999998818617
+        },
+        {
+          "hour_closed": 20,
+          "actual_trips": 42896,
+          "morning_forecast": 42963.18595157539,
+          "city_factor_next_hour": 1.032858515742788,
+          "update_ms": 1.85819999933301
+        },
+        {
+          "hour_closed": 21,
+          "actual_trips": 41152,
+          "morning_forecast": 44505.41727964695,
+          "city_factor_next_hour": 0.9983444229974311,
+          "update_ms": 1.9052000006922754
+        },
+        {
+          "hour_closed": 22,
+          "actual_trips": 44610,
+          "morning_forecast": 44161.56953546544,
+          "city_factor_next_hour": 1.0030114925063733,
+          "update_ms": 2.667900000233203
+        },
+        {
+          "hour_closed": 23,
+          "actual_trips": 42460,
+          "morning_forecast": 45330.64586068701,
+          "city_factor_next_hour": 0.9845653702103588,
+          "update_ms": 1.4828000003035413
+        }
+      ]
+    }
+  ]
+}

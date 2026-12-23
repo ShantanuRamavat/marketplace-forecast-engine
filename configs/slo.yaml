@@ -1,0 +1,10 @@
+# Service targets. Written before the first latency measurement; do not edit to fit a result.
+forecast_endpoint:
+  p95_ms: 50
+  p50_ms: 25
+  error_rate_max: 0.001
+feature_store:
+  timeout_ms: 30          # a slower store counts as down for the request
+  retry_after_s: 5        # how long to skip a failing store before trying it again
+freshness:
+  corrections_max_age_h: 24

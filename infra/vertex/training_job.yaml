@@ -1,0 +1,24 @@
+# Vertex AI custom training job for the scheduled retrain. WRITTEN, NOT RUN (no GCP account).
+#
+#   gcloud ai custom-jobs create --region=us-central1 \
+#     --display-name=mfe-retrain --config=infra/vertex/training_job.yaml
+#
+# Replace PROJECT and BUCKET. The bucket is mounted at /gcs, so the panels exported by
+# mfe.forecast.data are read from, and models written to, plain file paths.
+workerPoolSpecs:
+  - machineSpec:
+      machineType: n2-standard-16
+    replicaCount: 1
+    diskSpec: {bootDiskType: pd-ssd, bootDiskSizeGb: 100}
+    containerSpec:
+      imageUri: us-central1-docker.pkg.dev/PROJECT/mfe/train:latest
+      command: ["bash", "-c"]
+      args:
+        - >
+          ln -sfn /gcs/BUCKET/mfe/data /app/data &&
+          ln -sfn /gcs/BUCKET/mfe/models /app/models &&
+          ln -sfn /gcs/BUCKET/mfe/reports /app/reports &&
+          python -m mfe.forecast.backtest --jobs 3
+scheduling:
+  timeout: 7200s            # hard stop, so a stuck job cannot keep billing
+  restartJobOnWorkerRestart: false

@@ -60,8 +60,8 @@ def run_fold(k: int, num_threads: int) -> pd.DataFrame:
     return out[KEEP]
 
 
-def run(jobs: int = 3) -> dict:
-    threads = max((os.cpu_count() - 2) // jobs, 1)
+def run(jobs: int = 3, threads: int | None = None) -> dict:
+    threads = threads or max((os.cpu_count() - 2) // jobs, 1)
     with ProcessPoolExecutor(jobs) as ex:
         df = pd.concat(ex.map(run_fold, range(N_FOLDS), [threads] * N_FOLDS))
     naive = df.assign(q50=df.naive)[["y", "q50", "mase_scale", "h", "size_bucket"]]
@@ -82,6 +82,8 @@ def run(jobs: int = 3) -> dict:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--jobs", type=int, default=3)
-    r = run(ap.parse_args().jobs)
+    ap.add_argument("--threads", type=int, help="CPU threads per job; default shares all but two")
+    a = ap.parse_args()
+    r = run(a.jobs, a.threads)
     print(json.dumps({k: v for k, v in r.items() if k != "by"}, indent=2, default=float))
     print(pd.DataFrame(r["by"]["h"])[["h", "wape", "naive_wape", "coverage80"]].round(4).to_string())

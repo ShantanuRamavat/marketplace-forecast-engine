@@ -25,3 +25,22 @@ def test_windows_do_not_overlap(synthetic):
 def test_no_backtest_fold_touches_the_holdout():
     for _, start in fold_starts():
         assert start + pd.Timedelta(weeks=4) <= holdout_start()
+
+
+def test_report_covers_every_slice(tmp_path, monkeypatch):
+    import numpy as np
+
+    from mfe.forecast import backtest as bt
+
+    rng = np.random.default_rng(0)
+    n = 400
+    y = rng.poisson(10, n)
+    pd.DataFrame({"fold": "a", "zone_id": rng.integers(1, 5, n), "h": rng.integers(1, 25, n), "y": y,
+                  "naive": y + 2, "q10_raw": 8.0, "q50": 10.0, "q90_raw": 12.0, "q10": 6.0, "q90": 14.0,
+                  "special": rng.integers(0, 2, n), "event": rng.integers(0, 2, n),
+                  "size_bucket": "small(1-10/h)", "mase_scale": 1.0}).to_parquet(tmp_path / "lgbm_a.parquet")
+    monkeypatch.setattr(bt, "PRED_DIR", tmp_path)
+    monkeypatch.setattr(bt, "REPORTS", tmp_path)
+    out = bt.report(["a"], "t")
+    assert {"h", "size_bucket", "special", "event", "fold", "zone_coverage"} == set(out["by"])
+    assert (pd.read_csv(tmp_path / "forecast_t_h.csv").naive_mase == 2).all()

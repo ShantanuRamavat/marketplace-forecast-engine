@@ -30,3 +30,6 @@ credentials*.json
 
 # Private planning document (not for the public repo)
 Project 1 Marketplace forecast-then-optimize engine.docx
+
+# One row per simulated store-day; rebuild with mfe.sim.run
+reports/simulation_runs*.csv

@@ -1,0 +1,13 @@
+# Promotion gate: the candidate must pass every rule on the same unseen window as production.
+overall_wape_max_ratio: 1.005     # candidate WAPE / production WAPE
+slice_wape_max_ratio: 1.03        # same, for every slice below
+slices: [size_bucket, airport, in_crz, weekend, hband]
+min_slice_rows: 2000
+coverage_target: 0.80
+coverage_overall_tol: 0.05
+coverage_slice_tol: 0.10
+retrain:
+  max_age_days: 28
+  psi_threshold: 0.25             # per demand feature
+  coverage_low: 0.75
+  coverage_high: 0.85

@@ -15,7 +15,6 @@ Solvers
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from itertools import combinations, permutations
 
 import numpy as np
 
@@ -110,22 +109,32 @@ def greedy(inst: Instance) -> Plan:
 
 
 def feasible_routes(inst: Instance) -> list[tuple[tuple[int, ...], float]]:
-    """Cheapest feasible visiting order for every subset of up to ``capacity`` orders."""
-    out = [((i,), route_stats(inst, (i,))[0]) for i in range(inst.n)]   # solo is always allowed
-    alive = {(i,) for i in range(inst.n)}
-    for k in range(2, inst.capacity + 1):
-        nxt = set()
-        for sub in combinations(range(inst.n), k):
-            # Travel times obey no strict triangle rule, so only prune when no subset is feasible.
-            if not any(s in alive for s in combinations(sub, k - 1)):
+    """Cheapest feasible visiting order for every subset of up to ``capacity`` orders.
+
+    Depth-first over visiting orders. A route that misses a deadline is never extended:
+    stops after the miss cannot repair it.
+    """
+    n, rt = inst.n, inst.rates
+    minutes, miles, dl = inst.minutes.tolist(), inst.miles.tolist(), inst.deadline.tolist()
+    best: dict[int, tuple[float, tuple[int, ...]]] = {}
+
+    def extend(route: tuple[int, ...], mask: int, prev: int, t: float, mi: float) -> None:
+        for i in range(n):
+            if mask >> i & 1:
                 continue
-            best = min(((c, p) for p in permutations(sub)
-                        for c, _, _, ok in (route_stats(inst, p),) if ok), default=None)
-            if best is not None:
-                out.append((best[1], best[0]))
-                nxt.add(sub)
-        alive = nxt
-    return out
+            ti = t + minutes[prev][i + 1]
+            if ti > dl[i] + 1e-9 and route:       # a solo trip is always allowed
+                continue
+            m2, r2 = mask | 1 << i, route + (i,)
+            t2, d2 = ti + STOP_MINUTES, mi + miles[prev][i + 1]
+            c = rt.base + rt.per_mile * d2 + rt.per_minute * t2
+            if m2 not in best or c < best[m2][0]:
+                best[m2] = (c, r2)
+            if len(r2) < inst.capacity and ti <= dl[i] + 1e-9:
+                extend(r2, m2, i + 1, t2, d2)
+
+    extend((), 0, 0, 0.0, 0.0)
+    return [(r, c) for c, r in best.values()]
 
 
 def exact(inst: Instance, time_limit: float = 20.0) -> Plan:
@@ -143,7 +152,7 @@ def exact(inst: Instance, time_limit: float = 20.0) -> Plan:
     m.Minimize(sum(int(round(c * CENTS * 10)) * v for v, (_, c) in zip(x, cand)))
     s = cp_model.CpSolver()
     s.parameters.max_time_in_seconds = time_limit
-    s.parameters.num_workers = 4
+    s.parameters.num_workers = 1
     status = s.Solve(m)
     if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
         raise RuntimeError(f"no solution: {s.StatusName(status)}")
@@ -199,6 +208,39 @@ def routing(inst: Instance, time_limit_ms: int = 300) -> Plan:
     return plan if plan.cost <= fallback.cost else fallback
 
 
-def optimized(inst: Instance, exact_limit: int = 14) -> Plan:
-    """Exact when small enough to enumerate quickly, otherwise the routing heuristic."""
-    return exact(inst, 5.0) if inst.n <= exact_limit else routing(inst)
+def exact_small(inst: Instance) -> Plan:
+    """Same optimum as ``exact`` by dynamic programming over subsets: no solver start-up cost."""
+    by_low: list[list[tuple[int, float, tuple[int, ...]]]] = [[] for _ in range(inst.n)]
+    for r, c in feasible_routes(inst):
+        by_low[min(r)].append((sum(1 << i for i in r), c, r))
+    full = (1 << inst.n) - 1
+    best: dict[int, tuple[float, tuple | None]] = {0: (0.0, None)}
+
+    def solve(mask: int) -> float:
+        if mask in best:
+            return best[mask][0]
+        low = (mask & -mask).bit_length() - 1          # the lowest uncovered order must be served
+        out = (np.inf, None)
+        for m, c, r in by_low[low]:
+            if m & mask == m:
+                v = c + solve(mask ^ m)
+                if v < out[0]:
+                    out = (v, (m, r))
+        best[mask] = out
+        return out[0]
+
+    solve(full)
+    routes, mask = [], full
+    while mask:
+        m, r = best[mask][1]
+        routes.append(r)
+        mask ^= m
+    return make_plan(inst, routes, optimal=True)
+
+
+def optimized(inst: Instance, routing_ms: int = 300) -> Plan:
+    """Exact while enumeration is quick, otherwise the routing heuristic."""
+    return exact_small(inst) if inst.n <= 10 else routing(inst, routing_ms)
+
+
+SOLVERS = {"none": solo, "greedy": greedy, "optimized": optimized}

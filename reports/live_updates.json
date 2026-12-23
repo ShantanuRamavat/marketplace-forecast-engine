@@ -1,0 +1,110 @@
+{
+  "tuned_on": [
+    "roll1",
+    "roll2",
+    "roll3"
+  ],
+  "scored_on": [
+    "roll4",
+    "roll5",
+    "roll6"
+  ],
+  "origin": "06:00, targets 07:00-23:00",
+  "shock_rule": "borough off by >= 20% for 2 consecutive hours, same sign, >= 100 forecast trips/hour",
+  "params": {
+    "decay": 0.6,
+    "k_borough": 500,
+    "k_zone": 200,
+    "fade": 0.9,
+    "strength": 0.7
+  },
+  "all_days": {
+    "days": 81,
+    "morning_wape": 0.12458862472731443,
+    "live_wape": 0.11997223181882265,
+    "error_cut_pct": 3.7053085051670043
+  },
+  "ordinary_days": {
+    "days": 64,
+    "morning_wape": 0.11540978428086306,
+    "live_wape": 0.11082326232309421,
+    "error_cut_pct": 3.974118820469341
+  },
+  "days_with_a_shock": {
+    "days": 17,
+    "morning_wape": 0.15750771738656472,
+    "live_wape": 0.15278419497730378,
+    "error_cut_pct": 2.998914902479466
+  },
+  "before_onset": {
+    "morning_wape": 0.11869200725649116,
+    "live_wape": 0.1081728745590107,
+    "error_cut_pct": 8.862545120455179
+  },
+  "from_2h_after_onset": {
+    "morning_wape": 0.14605970752350675,
+    "live_wape": 0.13004002351590127,
+    "error_cut_pct": 10.967900921633223
+  },
+  "shocks": {
+    "borough_days": 46,
+    "days": 17,
+    "by_borough": {
+      "Manhattan": 12,
+      "Staten Island": 10,
+      "Brooklyn": 9,
+      "Queens": 8,
+      "Bronx": 7
+    },
+    "largest": [
+      {
+        "day": "2026-07-18",
+        "borough": "Manhattan",
+        "onset_hour": 11,
+        "deviation": 0.5384245601994933
+      },
+      {
+        "day": "2026-08-20",
+        "borough": "Brooklyn",
+        "onset_hour": 18,
+        "deviation": 0.517923644239087
+      },
+      {
+        "day": "2026-08-27",
+        "borough": "Manhattan",
+        "onset_hour": 16,
+        "deviation": 0.41779443556540696
+      },
+      {
+        "day": "2026-06-22",
+        "borough": "Manhattan",
+        "onset_hour": 7,
+        "deviation": 0.3873358178650217
+      },
+      {
+        "day": "2026-07-27",
+        "borough": "Bronx",
+        "onset_hour": 19,
+        "deviation": 0.38127564175437645
+      },
+      {
+        "day": "2026-08-07",
+        "borough": "Queens",
+        "onset_hour": 18,
+        "deviation": 0.37103374138816536
+      },
+      {
+        "day": "2026-08-07",
+        "borough": "Brooklyn",
+        "onset_hour": 18,
+        "deviation": 0.3632516176957672
+      },
+      {
+        "day": "2026-07-04",
+        "borough": "Staten Island",
+        "onset_hour": 22,
+        "deviation": 0.3602372602496716
+      }
+    ]
+  }
+}

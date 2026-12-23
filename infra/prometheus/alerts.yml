@@ -1,0 +1,41 @@
+groups:
+  - name: service
+    rules:
+      - alert: ApiDown
+        expr: up{job="mfe-api"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "The forecast API is not answering"}
+      - alert: SlowForecasts
+        # Same target as configs/slo.yaml: p95 below 50 ms.
+        expr: histogram_quantile(0.95, sum by (le) (rate(mfe_request_latency_seconds_bucket{route="/forecast"}[5m]))) > 0.05
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "p95 latency of /forecast is above 50 ms"}
+      - alert: ServerErrors
+        expr: sum(rate(mfe_requests_total{status=~"5.."}[5m])) / sum(rate(mfe_requests_total[5m])) > 0.001
+        for: 5m
+        labels: {severity: critical}
+        annotations: {summary: "More than 0.1% of requests fail"}
+  - name: data
+    rules:
+      - alert: FeatureStoreDown
+        expr: mfe_feature_store_up == 0
+        for: 2m
+        labels: {severity: warning}
+        annotations: {summary: "Feature store down; forecasts come from the fallback"}
+      - alert: FallbackForecasts
+        expr: sum(rate(mfe_forecast_source_total{source!="model"}[5m])) / sum(rate(mfe_forecast_source_total[5m])) > 0.05
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "More than 5% of forecasts are fallbacks"}
+      - alert: StaleForecast
+        expr: mfe_forecast_age_hours > 6
+        for: 10m
+        labels: {severity: warning}
+        annotations: {summary: "The last good forecast is more than 6 hours old"}
+      - alert: ModelMissing
+        expr: mfe_model_loaded == 0
+        for: 2m
+        labels: {severity: critical}
+        annotations: {summary: "No production model is loaded"}
