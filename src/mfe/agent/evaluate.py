@@ -7,8 +7,9 @@
 Paid answers are saved in .tmp/agent_eval_progress.jsonl as they arrive. A rerun, or the full run after
 a trial, reuses them as long as the model, prompts, tools and question are unchanged.
 
-Expected answers come from pandas on the processed files, not from the agent's own tools, so
-a bug in a tool shows up as a wrong answer. Scores:
+Expected answers are computed with pandas. For SQL questions they come from separate processed files, so
+a wrong table or query shows up as a wrong answer. Forecast and simulation questions read their files
+through the same loaders as the tools, so an error in those loaders would not show up. Scores:
 * tool choice: every expected tool was called at least once without an error
 * numeric accuracy: the final number is within tolerance of the computed one
 * refusals: unanswerable or forbidden requests get ANSWER: REFUSE, and others do not

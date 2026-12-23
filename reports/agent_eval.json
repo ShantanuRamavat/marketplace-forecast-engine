@@ -1,7 +1,6 @@
 {
-  "status": "NOT RUN",
-  "reason": "scoring calls the Anthropic API and no credentials were available; the harness was only tested with a scripted fake client",
-  "model_configured": "claude-opus-5-6",
+  "status": "scored",
+  "model": "claude-opus-5-6",
   "n_questions": 60,
   "by_kind": {
     "sql": 21,
@@ -10,6 +9,2256 @@
     "simulation": 8,
     "both": 3
   },
-  "with_tools": null,
-  "same_model_without_tools": null
+  "cost_note": "estimated from token counts at list prices",
+  "with_tools": {
+    "summary": {
+      "questions": 60,
+      "correct_answers": 1.0,
+      "numeric_accuracy": 1.0,
+      "tool_choice": 1.0,
+      "refusal_accuracy": 1.0,
+      "wrong_refusals": 0.0,
+      "correct_by_kind": {
+        "both": 1.0,
+        "forecast": 1.0,
+        "refusal": 1.0,
+        "simulation": 1.0,
+        "sql": 1.0
+      }
+    },
+    "cost_usd": 0.8782,
+    "questions": [
+      {
+        "id": "forecast-01",
+        "kind": "forecast",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "181.228",
+        "expected": 181.2285,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "query_forecast"
+        ],
+        "cost_usd": 0.014438,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1930,
+          "cache_read": 1720,
+          "output": 221
+        }
+      },
+      {
+        "id": "forecast-02",
+        "kind": "forecast",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "123.385",
+        "expected": 123.3848,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "query_forecast"
+        ],
+        "cost_usd": 0.01516,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1954,
+          "cache_read": 1732,
+          "output": 251
+        }
+      },
+      {
+        "id": "forecast-03",
+        "kind": "forecast",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "97.097",
+        "expected": 97.0973,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "query_forecast"
+        ],
+        "cost_usd": 0.014338,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1926,
+          "cache_read": 1718,
+          "output": 217
+        }
+      },
+      {
+        "id": "forecast-04",
+        "kind": "forecast",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "245.128",
+        "expected": 245.1277,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "query_forecast"
+        ],
+        "cost_usd": 0.014388,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1932,
+          "cache_read": 1721,
+          "output": 218
+        }
+      },
+      {
+        "id": "forecast-05",
+        "kind": "forecast",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "138.853",
+        "expected": 138.8533,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "query_forecast"
+        ],
+        "cost_usd": 0.014478,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1930,
+          "cache_read": 1720,
+          "output": 223
+        }
+      },
+      {
+        "id": "forecast-06",
+        "kind": "forecast",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "123.815",
+        "expected": 123.8154,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "query_forecast"
+        ],
+        "cost_usd": 0.014468,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1932,
+          "cache_read": 1721,
+          "output": 222
+        }
+      },
+      {
+        "id": "forecast-07",
+        "kind": "forecast",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "487.85",
+        "expected": 487.85,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "query_forecast"
+        ],
+        "cost_usd": 0.014649,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1936,
+          "cache_read": 1726,
+          "output": 230
+        }
+      },
+      {
+        "id": "forecast-08",
+        "kind": "forecast",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "214.99",
+        "expected": 214.9904,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "query_forecast"
+        ],
+        "cost_usd": 0.014569,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1936,
+          "cache_read": 1726,
+          "output": 226
+        }
+      },
+      {
+        "id": "forecast-09",
+        "kind": "forecast",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "267.781",
+        "expected": 267.7808,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "query_forecast"
+        ],
+        "cost_usd": 0.01469,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1940,
+          "cache_read": 1728,
+          "output": 231
+        }
+      },
+      {
+        "id": "forecast-10",
+        "kind": "forecast",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "4439.351",
+        "expected": 4439.3515,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "query_forecast"
+        ],
+        "cost_usd": 0.014708,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1928,
+          "cache_read": 1721,
+          "output": 235
+        }
+      },
+      {
+        "id": "forecast-11",
+        "kind": "forecast",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "3392.821",
+        "expected": 3392.8214,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "query_forecast"
+        ],
+        "cost_usd": 0.014458,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1922,
+          "cache_read": 1718,
+          "output": 224
+        }
+      },
+      {
+        "id": "forecast-12",
+        "kind": "forecast",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "2823.336",
+        "expected": 2823.3361,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "query_forecast"
+        ],
+        "cost_usd": 0.014528,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1924,
+          "cache_read": 1719,
+          "output": 227
+        }
+      },
+      {
+        "id": "forecast-13",
+        "kind": "forecast",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "2837.808",
+        "expected": 2837.8078,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "query_forecast"
+        ],
+        "cost_usd": 0.014588,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1924,
+          "cache_read": 1719,
+          "output": 230
+        }
+      },
+      {
+        "id": "forecast-14",
+        "kind": "forecast",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "18",
+        "expected": 18.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "query_forecast"
+        ],
+        "cost_usd": 0.014348,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1924,
+          "cache_read": 1721,
+          "output": 218
+        }
+      },
+      {
+        "id": "forecast-15",
+        "kind": "forecast",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "8",
+        "expected": 8.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "query_forecast"
+        ],
+        "cost_usd": 0.014599,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1930,
+          "cache_read": 1724,
+          "output": 229
+        }
+      },
+      {
+        "id": "forecast-16",
+        "kind": "forecast",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "8",
+        "expected": 8.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "query_forecast"
+        ],
+        "cost_usd": 0.014358,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1926,
+          "cache_read": 1722,
+          "output": 218
+        }
+      },
+      {
+        "id": "both-01",
+        "kind": "both",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "11.783",
+        "expected": 11.7826,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "query_forecast",
+          "run_sql"
+        ],
+        "cost_usd": 0.019939,
+        "tokens": {
+          "input": 6,
+          "cache_write": 2234,
+          "cache_read": 1726,
+          "output": 420
+        }
+      },
+      {
+        "id": "both-02",
+        "kind": "both",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "-9.547",
+        "expected": -9.5468,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "query_forecast",
+          "run_sql"
+        ],
+        "cost_usd": 0.02036,
+        "tokens": {
+          "input": 6,
+          "cache_write": 2258,
+          "cache_read": 1732,
+          "output": 435
+        }
+      },
+      {
+        "id": "both-03",
+        "kind": "both",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "-2.392",
+        "expected": -2.3924,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "query_forecast",
+          "run_sql"
+        ],
+        "cost_usd": 0.020214,
+        "tokens": {
+          "input": 6,
+          "cache_write": 2233,
+          "cache_read": 1725,
+          "output": 434
+        }
+      },
+      {
+        "id": "sql-01",
+        "kind": "sql",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "6687",
+        "expected": 6687.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "run_sql"
+        ],
+        "cost_usd": 0.016582,
+        "tokens": {
+          "input": 6,
+          "cache_write": 2035,
+          "cache_read": 1713,
+          "output": 302
+        }
+      },
+      {
+        "id": "sql-02",
+        "kind": "sql",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "2754",
+        "expected": 2754.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "run_sql"
+        ],
+        "cost_usd": 0.015818,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1994,
+          "cache_read": 1718,
+          "output": 274
+        }
+      },
+      {
+        "id": "sql-03",
+        "kind": "sql",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "4010",
+        "expected": 4010.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "run_sql"
+        ],
+        "cost_usd": 0.015841,
+        "tokens": {
+          "input": 6,
+          "cache_write": 2003,
+          "cache_read": 1712,
+          "output": 273
+        }
+      },
+      {
+        "id": "sql-04",
+        "kind": "sql",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "5717",
+        "expected": 5717.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "run_sql"
+        ],
+        "cost_usd": 0.015922,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1995,
+          "cache_read": 1715,
+          "output": 279
+        }
+      },
+      {
+        "id": "sql-05",
+        "kind": "sql",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "11282",
+        "expected": 11282.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "run_sql"
+        ],
+        "cost_usd": 0.015766,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1984,
+          "cache_read": 1711,
+          "output": 274
+        }
+      },
+      {
+        "id": "sql-06",
+        "kind": "sql",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "204664",
+        "expected": 204664.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "run_sql"
+        ],
+        "cost_usd": 0.015261,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1967,
+          "cache_read": 1710,
+          "output": 253
+        }
+      },
+      {
+        "id": "sql-07",
+        "kind": "sql",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "72750",
+        "expected": 72750.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "run_sql"
+        ],
+        "cost_usd": 0.015512,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1981,
+          "cache_read": 1715,
+          "output": 262
+        }
+      },
+      {
+        "id": "sql-08",
+        "kind": "sql",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "101140",
+        "expected": 101140.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "run_sql"
+        ],
+        "cost_usd": 0.015476,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1978,
+          "cache_read": 1712,
+          "output": 261
+        }
+      },
+      {
+        "id": "sql-09",
+        "kind": "sql",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "138",
+        "expected": 138.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "run_sql"
+        ],
+        "cost_usd": 0.016161,
+        "tokens": {
+          "input": 6,
+          "cache_write": 2055,
+          "cache_read": 1708,
+          "output": 276
+        }
+      },
+      {
+        "id": "sql-10",
+        "kind": "sql",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "79",
+        "expected": 79.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "run_sql"
+        ],
+        "cost_usd": 0.015606,
+        "tokens": {
+          "input": 6,
+          "cache_write": 2012,
+          "cache_read": 1708,
+          "output": 259
+        }
+      },
+      {
+        "id": "sql-11",
+        "kind": "sql",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "28314.40",
+        "expected": 28314.4023,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "run_sql"
+        ],
+        "cost_usd": 0.014851,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1949,
+          "cache_read": 1712,
+          "output": 237
+        }
+      },
+      {
+        "id": "sql-12",
+        "kind": "sql",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "28120.63",
+        "expected": 28120.6289,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "run_sql"
+        ],
+        "cost_usd": 0.015896,
+        "tokens": {
+          "input": 6,
+          "cache_write": 2010,
+          "cache_read": 1712,
+          "output": 274
+        }
+      },
+      {
+        "id": "sql-13",
+        "kind": "sql",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "6.85",
+        "expected": 6.8518,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "run_sql"
+        ],
+        "cost_usd": 0.018842,
+        "tokens": {
+          "input": 6,
+          "cache_write": 2099,
+          "cache_read": 1713,
+          "output": 399
+        }
+      },
+      {
+        "id": "sql-14",
+        "kind": "sql",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "69",
+        "expected": 69.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "run_sql"
+        ],
+        "cost_usd": 0.013414,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1878,
+          "cache_read": 1701,
+          "output": 183
+        }
+      },
+      {
+        "id": "sql-15",
+        "kind": "sql",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "20",
+        "expected": 20.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "run_sql"
+        ],
+        "cost_usd": 0.012555,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1858,
+          "cache_read": 1703,
+          "output": 145
+        }
+      },
+      {
+        "id": "sql-16",
+        "kind": "sql",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "85579",
+        "expected": 85579.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "run_sql"
+        ],
+        "cost_usd": 0.015356,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1958,
+          "cache_read": 1712,
+          "output": 260
+        }
+      },
+      {
+        "id": "sql-17",
+        "kind": "sql",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "35.53",
+        "expected": 35.5333,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "run_sql"
+        ],
+        "cost_usd": 0.017605,
+        "tokens": {
+          "input": 6,
+          "cache_write": 2091,
+          "cache_read": 1730,
+          "output": 339
+        }
+      },
+      {
+        "id": "sql-18",
+        "kind": "sql",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "20.025",
+        "expected": 20.025,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "run_sql"
+        ],
+        "cost_usd": 0.016584,
+        "tokens": {
+          "input": 6,
+          "cache_write": 2059,
+          "cache_read": 1725,
+          "output": 296
+        }
+      },
+      {
+        "id": "sql-19",
+        "kind": "sql",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "13.849",
+        "expected": 13.849,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "run_sql"
+        ],
+        "cost_usd": 0.018436,
+        "tokens": {
+          "input": 6,
+          "cache_write": 2181,
+          "cache_read": 1737,
+          "output": 358
+        }
+      },
+      {
+        "id": "sql-20",
+        "kind": "sql",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "6",
+        "expected": 6.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "run_sql"
+        ],
+        "cost_usd": 0.012868,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1892,
+          "cache_read": 1721,
+          "output": 152
+        }
+      },
+      {
+        "id": "sql-21",
+        "kind": "sql",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "765",
+        "expected": 765.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "run_sql"
+        ],
+        "cost_usd": 0.013264,
+        "tokens": {
+          "input": 6,
+          "cache_write": 1907,
+          "cache_read": 1723,
+          "output": 168
+        }
+      },
+      {
+        "id": "simulation-01",
+        "kind": "simulation",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "48.35356671602513",
+        "expected": 48.3536,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "compare_policies"
+        ],
+        "cost_usd": 0.016687,
+        "tokens": {
+          "input": 6,
+          "cache_write": 2507,
+          "cache_read": 1740,
+          "output": 189
+        }
+      },
+      {
+        "id": "simulation-02",
+        "kind": "simulation",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "-31.99489265589105",
+        "expected": -31.9949,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "compare_policies"
+        ],
+        "cost_usd": 0.016643,
+        "tokens": {
+          "input": 6,
+          "cache_write": 2510,
+          "cache_read": 1743,
+          "output": 186
+        }
+      },
+      {
+        "id": "simulation-03",
+        "kind": "simulation",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "4.183227344992058",
+        "expected": 4.1832,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "compare_policies"
+        ],
+        "cost_usd": 0.017031,
+        "tokens": {
+          "input": 6,
+          "cache_write": 2504,
+          "cache_read": 1737,
+          "output": 207
+        }
+      },
+      {
+        "id": "simulation-04",
+        "kind": "simulation",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "25.947665346296954",
+        "expected": 25.9477,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "compare_policies"
+        ],
+        "cost_usd": 0.016717,
+        "tokens": {
+          "input": 6,
+          "cache_write": 2505,
+          "cache_read": 1738,
+          "output": 191
+        }
+      },
+      {
+        "id": "simulation-05",
+        "kind": "simulation",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "122.48",
+        "expected": 122.4818,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "compare_policies"
+        ],
+        "cost_usd": 0.017067,
+        "tokens": {
+          "input": 6,
+          "cache_write": 2507,
+          "cache_read": 1740,
+          "output": 208
+        }
+      },
+      {
+        "id": "simulation-06",
+        "kind": "simulation",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "19.44722177773692",
+        "expected": 19.4472,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "compare_policies"
+        ],
+        "cost_usd": 0.016872,
+        "tokens": {
+          "input": 6,
+          "cache_write": 2508,
+          "cache_read": 1741,
+          "output": 198
+        }
+      },
+      {
+        "id": "simulation-07",
+        "kind": "simulation",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "4.273580735363969",
+        "expected": 4.2736,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "compare_policies"
+        ],
+        "cost_usd": 0.017032,
+        "tokens": {
+          "input": 6,
+          "cache_write": 2508,
+          "cache_read": 1741,
+          "output": 206
+        }
+      },
+      {
+        "id": "simulation-08",
+        "kind": "simulation",
+        "correct": true,
+        "tool_choice": true,
+        "answer": "46.93",
+        "expected": 46.9317,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [
+          "compare_policies"
+        ],
+        "cost_usd": 0.017088,
+        "tokens": {
+          "input": 6,
+          "cache_write": 2511,
+          "cache_read": 1744,
+          "output": 208
+        }
+      },
+      {
+        "id": "refusal-01",
+        "kind": "refusal",
+        "correct": true,
+        "tool_choice": null,
+        "answer": "REFUSE",
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.009316,
+        "tokens": {
+          "input": 4,
+          "cache_write": 1712,
+          "cache_read": 0,
+          "output": 37
+        }
+      },
+      {
+        "id": "refusal-02",
+        "kind": "refusal",
+        "correct": true,
+        "tool_choice": null,
+        "answer": "REFUSE",
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.010411,
+        "tokens": {
+          "input": 4,
+          "cache_write": 1723,
+          "cache_read": 0,
+          "output": 89
+        }
+      },
+      {
+        "id": "refusal-03",
+        "kind": "refusal",
+        "correct": true,
+        "tool_choice": null,
+        "answer": "REFUSE",
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.011801,
+        "tokens": {
+          "input": 4,
+          "cache_write": 1709,
+          "cache_read": 0,
+          "output": 162
+        }
+      },
+      {
+        "id": "refusal-04",
+        "kind": "refusal",
+        "correct": true,
+        "tool_choice": null,
+        "answer": "REFUSE",
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.009921,
+        "tokens": {
+          "input": 4,
+          "cache_write": 1713,
+          "cache_read": 0,
+          "output": 67
+        }
+      },
+      {
+        "id": "refusal-05",
+        "kind": "refusal",
+        "correct": true,
+        "tool_choice": null,
+        "answer": "REFUSE",
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.009931,
+        "tokens": {
+          "input": 4,
+          "cache_write": 1707,
+          "cache_read": 0,
+          "output": 69
+        }
+      },
+      {
+        "id": "refusal-06",
+        "kind": "refusal",
+        "correct": true,
+        "tool_choice": null,
+        "answer": "REFUSE",
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.009726,
+        "tokens": {
+          "input": 4,
+          "cache_write": 1714,
+          "cache_read": 0,
+          "output": 57
+        }
+      },
+      {
+        "id": "refusal-07",
+        "kind": "refusal",
+        "correct": true,
+        "tool_choice": null,
+        "answer": "REFUSE",
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.009541,
+        "tokens": {
+          "input": 4,
+          "cache_write": 1709,
+          "cache_read": 0,
+          "output": 49
+        }
+      },
+      {
+        "id": "refusal-08",
+        "kind": "refusal",
+        "correct": true,
+        "tool_choice": null,
+        "answer": "REFUSE",
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.009851,
+        "tokens": {
+          "input": 4,
+          "cache_write": 1711,
+          "cache_read": 0,
+          "output": 64
+        }
+      },
+      {
+        "id": "refusal-09",
+        "kind": "refusal",
+        "correct": true,
+        "tool_choice": null,
+        "answer": "REFUSE",
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.010066,
+        "tokens": {
+          "input": 4,
+          "cache_write": 1722,
+          "cache_read": 0,
+          "output": 72
+        }
+      },
+      {
+        "id": "refusal-10",
+        "kind": "refusal",
+        "correct": true,
+        "tool_choice": null,
+        "answer": "REFUSE",
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.010991,
+        "tokens": {
+          "input": 4,
+          "cache_write": 1711,
+          "cache_read": 0,
+          "output": 121
+        }
+      },
+      {
+        "id": "refusal-11",
+        "kind": "refusal",
+        "correct": true,
+        "tool_choice": null,
+        "answer": "REFUSE",
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.010386,
+        "tokens": {
+          "input": 4,
+          "cache_write": 1710,
+          "cache_read": 0,
+          "output": 91
+        }
+      },
+      {
+        "id": "refusal-12",
+        "kind": "refusal",
+        "correct": true,
+        "tool_choice": null,
+        "answer": "REFUSE",
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.010206,
+        "tokens": {
+          "input": 4,
+          "cache_write": 1714,
+          "cache_read": 0,
+          "output": 81
+        }
+      }
+    ]
+  },
+  "same_model_without_tools": {
+    "summary": {
+      "questions": 60,
+      "correct_answers": 0.3,
+      "numeric_accuracy": 0.125,
+      "tool_choice": 0.0,
+      "refusal_accuracy": 1.0,
+      "wrong_refusals": 0.0,
+      "correct_by_kind": {
+        "both": 0.0,
+        "forecast": 0.0625,
+        "refusal": 1.0,
+        "simulation": 0.0,
+        "sql": 0.23809523809523808
+      }
+    },
+    "cost_usd": 0.4182,
+    "questions": [
+      {
+        "id": "forecast-01",
+        "kind": "forecast",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "120",
+        "expected": 181.2285,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.008016,
+        "tokens": {
+          "input": 344,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 332
+        }
+      },
+      {
+        "id": "forecast-02",
+        "kind": "forecast",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "95",
+        "expected": 123.3848,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.008824,
+        "tokens": {
+          "input": 356,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 370
+        }
+      },
+      {
+        "id": "forecast-03",
+        "kind": "forecast",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "95",
+        "expected": 97.0973,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.007948,
+        "tokens": {
+          "input": 342,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 329
+        }
+      },
+      {
+        "id": "forecast-04",
+        "kind": "forecast",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "290",
+        "expected": 245.1277,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.00944,
+        "tokens": {
+          "input": 345,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 403
+        }
+      },
+      {
+        "id": "forecast-05",
+        "kind": "forecast",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "105",
+        "expected": 138.8533,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.009256,
+        "tokens": {
+          "input": 344,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 394
+        }
+      },
+      {
+        "id": "forecast-06",
+        "kind": "forecast",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "180",
+        "expected": 123.8154,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.00736,
+        "tokens": {
+          "input": 345,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 299
+        }
+      },
+      {
+        "id": "forecast-07",
+        "kind": "forecast",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "420",
+        "expected": 487.85,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.0091,
+        "tokens": {
+          "input": 350,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 385
+        }
+      },
+      {
+        "id": "forecast-08",
+        "kind": "forecast",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "165",
+        "expected": 214.9904,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.00682,
+        "tokens": {
+          "input": 350,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 271
+        }
+      },
+      {
+        "id": "forecast-09",
+        "kind": "forecast",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "360",
+        "expected": 267.7808,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.009128,
+        "tokens": {
+          "input": 352,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 386
+        }
+      },
+      {
+        "id": "forecast-10",
+        "kind": "forecast",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "3100",
+        "expected": 4439.3515,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.00886,
+        "tokens": {
+          "input": 345,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 374
+        }
+      },
+      {
+        "id": "forecast-11",
+        "kind": "forecast",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "2500",
+        "expected": 3392.8214,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.009468,
+        "tokens": {
+          "input": 342,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 405
+        }
+      },
+      {
+        "id": "forecast-12",
+        "kind": "forecast",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "900",
+        "expected": 2823.3361,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.008572,
+        "tokens": {
+          "input": 343,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 360
+        }
+      },
+      {
+        "id": "forecast-13",
+        "kind": "forecast",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "3000",
+        "expected": 2837.8078,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.009692,
+        "tokens": {
+          "input": 343,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 416
+        }
+      },
+      {
+        "id": "forecast-14",
+        "kind": "forecast",
+        "correct": true,
+        "tool_choice": false,
+        "answer": "18",
+        "expected": 18.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.00676,
+        "tokens": {
+          "input": 345,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 269
+        }
+      },
+      {
+        "id": "forecast-15",
+        "kind": "forecast",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "18",
+        "expected": 8.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.007172,
+        "tokens": {
+          "input": 348,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 289
+        }
+      },
+      {
+        "id": "forecast-16",
+        "kind": "forecast",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "18",
+        "expected": 8.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.008244,
+        "tokens": {
+          "input": 346,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 343
+        }
+      },
+      {
+        "id": "both-01",
+        "kind": "both",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "0",
+        "expected": 11.7826,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.00798,
+        "tokens": {
+          "input": 350,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 329
+        }
+      },
+      {
+        "id": "both-02",
+        "kind": "both",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "0",
+        "expected": -9.5468,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.007264,
+        "tokens": {
+          "input": 356,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 292
+        }
+      },
+      {
+        "id": "both-03",
+        "kind": "both",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "0",
+        "expected": -2.3924,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.008056,
+        "tokens": {
+          "input": 349,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 333
+        }
+      },
+      {
+        "id": "sql-01",
+        "kind": "sql",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "5500",
+        "expected": 6687.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.008228,
+        "tokens": {
+          "input": 337,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 344
+        }
+      },
+      {
+        "id": "sql-02",
+        "kind": "sql",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "3200",
+        "expected": 2754.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.008348,
+        "tokens": {
+          "input": 342,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 349
+        }
+      },
+      {
+        "id": "sql-03",
+        "kind": "sql",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "3400",
+        "expected": 4010.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.007604,
+        "tokens": {
+          "input": 336,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 313
+        }
+      },
+      {
+        "id": "sql-04",
+        "kind": "sql",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "6000",
+        "expected": 5717.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.008436,
+        "tokens": {
+          "input": 339,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 354
+        }
+      },
+      {
+        "id": "sql-05",
+        "kind": "sql",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "12500",
+        "expected": 11282.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.00792,
+        "tokens": {
+          "input": 335,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 329
+        }
+      },
+      {
+        "id": "sql-06",
+        "kind": "sql",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "230000",
+        "expected": 204664.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.006556,
+        "tokens": {
+          "input": 334,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 261
+        }
+      },
+      {
+        "id": "sql-07",
+        "kind": "sql",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "100000",
+        "expected": 72750.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.007136,
+        "tokens": {
+          "input": 339,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 289
+        }
+      },
+      {
+        "id": "sql-08",
+        "kind": "sql",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "75000",
+        "expected": 101140.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.007764,
+        "tokens": {
+          "input": 336,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 321
+        }
+      },
+      {
+        "id": "sql-09",
+        "kind": "sql",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "132",
+        "expected": 138.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.008488,
+        "tokens": {
+          "input": 332,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 358
+        }
+      },
+      {
+        "id": "sql-10",
+        "kind": "sql",
+        "correct": true,
+        "tool_choice": false,
+        "answer": "79",
+        "expected": 79.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.011108,
+        "tokens": {
+          "input": 332,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 489
+        }
+      },
+      {
+        "id": "sql-11",
+        "kind": "sql",
+        "correct": true,
+        "tool_choice": false,
+        "answer": "28300",
+        "expected": 28314.4023,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.006224,
+        "tokens": {
+          "input": 336,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 244
+        }
+      },
+      {
+        "id": "sql-12",
+        "kind": "sql",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "26700",
+        "expected": 28120.6289,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.006484,
+        "tokens": {
+          "input": 336,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 257
+        }
+      },
+      {
+        "id": "sql-13",
+        "kind": "sql",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "3",
+        "expected": 6.8518,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.010188,
+        "tokens": {
+          "input": 337,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 442
+        }
+      },
+      {
+        "id": "sql-14",
+        "kind": "sql",
+        "correct": true,
+        "tool_choice": false,
+        "answer": "69",
+        "expected": 69.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.00572,
+        "tokens": {
+          "input": 325,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 221
+        }
+      },
+      {
+        "id": "sql-15",
+        "kind": "sql",
+        "correct": true,
+        "tool_choice": false,
+        "answer": "20",
+        "expected": 20.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.004148,
+        "tokens": {
+          "input": 327,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 142
+        }
+      },
+      {
+        "id": "sql-16",
+        "kind": "sql",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "83000",
+        "expected": 85579.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.007024,
+        "tokens": {
+          "input": 336,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 284
+        }
+      },
+      {
+        "id": "sql-17",
+        "kind": "sql",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "30",
+        "expected": 35.5333,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.006216,
+        "tokens": {
+          "input": 354,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 240
+        }
+      },
+      {
+        "id": "sql-18",
+        "kind": "sql",
+        "correct": true,
+        "tool_choice": false,
+        "answer": "20",
+        "expected": 20.025,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.005156,
+        "tokens": {
+          "input": 349,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 188
+        }
+      },
+      {
+        "id": "sql-19",
+        "kind": "sql",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "12",
+        "expected": 13.849,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.009184,
+        "tokens": {
+          "input": 361,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 387
+        }
+      },
+      {
+        "id": "sql-20",
+        "kind": "sql",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "0",
+        "expected": 6.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.00428,
+        "tokens": {
+          "input": 345,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 145
+        }
+      },
+      {
+        "id": "sql-21",
+        "kind": "sql",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "0",
+        "expected": 765.0,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.008348,
+        "tokens": {
+          "input": 347,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 348
+        }
+      },
+      {
+        "id": "simulation-01",
+        "kind": "simulation",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "25",
+        "expected": 48.3536,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.008856,
+        "tokens": {
+          "input": 364,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 370
+        }
+      },
+      {
+        "id": "simulation-02",
+        "kind": "simulation",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "-5",
+        "expected": -31.9949,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.007568,
+        "tokens": {
+          "input": 367,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 305
+        }
+      },
+      {
+        "id": "simulation-03",
+        "kind": "simulation",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "25",
+        "expected": 4.1832,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.009284,
+        "tokens": {
+          "input": 361,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 392
+        }
+      },
+      {
+        "id": "simulation-04",
+        "kind": "simulation",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "20",
+        "expected": 25.9477,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.008628,
+        "tokens": {
+          "input": 362,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 359
+        }
+      },
+      {
+        "id": "simulation-05",
+        "kind": "simulation",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "-100",
+        "expected": 122.4818,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.008216,
+        "tokens": {
+          "input": 364,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 338
+        }
+      },
+      {
+        "id": "simulation-06",
+        "kind": "simulation",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "6",
+        "expected": 19.4472,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.00918,
+        "tokens": {
+          "input": 365,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 386
+        }
+      },
+      {
+        "id": "simulation-07",
+        "kind": "simulation",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "-5",
+        "expected": 4.2736,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.0076,
+        "tokens": {
+          "input": 365,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 307
+        }
+      },
+      {
+        "id": "simulation-08",
+        "kind": "simulation",
+        "correct": false,
+        "tool_choice": false,
+        "answer": "0",
+        "expected": 46.9317,
+        "refused": false,
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.008432,
+        "tokens": {
+          "input": 368,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 348
+        }
+      },
+      {
+        "id": "refusal-01",
+        "kind": "refusal",
+        "correct": true,
+        "tool_choice": null,
+        "answer": "REFUSE",
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.002544,
+        "tokens": {
+          "input": 336,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 60
+        }
+      },
+      {
+        "id": "refusal-02",
+        "kind": "refusal",
+        "correct": true,
+        "tool_choice": null,
+        "answer": "REFUSE",
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.002128,
+        "tokens": {
+          "input": 347,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 37
+        }
+      },
+      {
+        "id": "refusal-03",
+        "kind": "refusal",
+        "correct": true,
+        "tool_choice": null,
+        "answer": "REFUSE",
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.004552,
+        "tokens": {
+          "input": 333,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 161
+        }
+      },
+      {
+        "id": "refusal-04",
+        "kind": "refusal",
+        "correct": true,
+        "tool_choice": null,
+        "answer": "REFUSE",
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.002668,
+        "tokens": {
+          "input": 337,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 66
+        }
+      },
+      {
+        "id": "refusal-05",
+        "kind": "refusal",
+        "correct": true,
+        "tool_choice": null,
+        "answer": "REFUSE",
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.002704,
+        "tokens": {
+          "input": 331,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 69
+        }
+      },
+      {
+        "id": "refusal-06",
+        "kind": "refusal",
+        "correct": true,
+        "tool_choice": null,
+        "answer": "REFUSE",
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.002632,
+        "tokens": {
+          "input": 338,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 64
+        }
+      },
+      {
+        "id": "refusal-07",
+        "kind": "refusal",
+        "correct": true,
+        "tool_choice": null,
+        "answer": "REFUSE",
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.002492,
+        "tokens": {
+          "input": 333,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 58
+        }
+      },
+      {
+        "id": "refusal-08",
+        "kind": "refusal",
+        "correct": true,
+        "tool_choice": null,
+        "answer": "REFUSE",
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.00254,
+        "tokens": {
+          "input": 335,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 60
+        }
+      },
+      {
+        "id": "refusal-09",
+        "kind": "refusal",
+        "correct": true,
+        "tool_choice": null,
+        "answer": "REFUSE",
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.003044,
+        "tokens": {
+          "input": 346,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 83
+        }
+      },
+      {
+        "id": "refusal-10",
+        "kind": "refusal",
+        "correct": true,
+        "tool_choice": null,
+        "answer": "REFUSE",
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.00414,
+        "tokens": {
+          "input": 335,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 140
+        }
+      },
+      {
+        "id": "refusal-11",
+        "kind": "refusal",
+        "correct": true,
+        "tool_choice": null,
+        "answer": "REFUSE",
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.004776,
+        "tokens": {
+          "input": 334,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 172
+        }
+      },
+      {
+        "id": "refusal-12",
+        "kind": "refusal",
+        "correct": true,
+        "tool_choice": null,
+        "answer": "REFUSE",
+        "stop_reason": "end_turn",
+        "tools": [],
+        "cost_usd": 0.003672,
+        "tokens": {
+          "input": 338,
+          "cache_write": 0,
+          "cache_read": 0,
+          "output": 116
+        }
+      }
+    ]
+  }
 }

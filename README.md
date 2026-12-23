@@ -29,9 +29,9 @@ because on-demand drivers absorb most planning mistakes. How orders are bundled 
 * **Delivery results are simulated.** There are no delivery orders and no driver accept or decline records
   in the data. Orders are synthetic, acceptance follows an assumed curve, and both are labelled so below.
 * **The final eight weeks are a holdout.** They were scored once, after every model and setting was fixed.
-* **Not run:** BigQuery and Vertex AI (code only, no cloud account), scoring of the LLM ops agent (no API
-  key), and the generated Feast definitions (the API uses its own Redis store with the same features). The public
-  dashboard shows saved results; the forecast API runs locally only.
+* **Not run:** BigQuery and Vertex AI (code only, no cloud account), and the generated Feast definitions (the API
+  uses its own Redis store with the same features). The public dashboard shows saved results; the forecast API
+  runs locally only.
 * Every table between `results` markers is written by `python -m mfe.readme` from files in `reports/`.
 
 ## Data quality
@@ -393,6 +393,30 @@ Target set before the first run: p95 below 50 ms. Client and server share one la
 gate it on four unseen weeks, then promote or block it. `infra/schedule/register_retrain.ps1` registers it as a
 weekly Windows task. The study data is fixed, so a scheduled run finds nothing new until the window in
 `config.py` is extended.
+
+## Ops agent
+
+An LLM agent answers questions about forecasts, trips and simulated policies. It can query a forecast, run
+read-only SQL on approved tables, and compare or run simulations. It cannot see the holdout or change data.
+`python -m mfe.agent.evaluate` builds 60 questions with computed answers; a number is correct within 1% or 0.05.
+
+<!-- results:agent -->
+Model: `claude-opus-5-6`. Each question was asked once per column. Estimated API cost: $1.30.
+
+| Question type | Correct with tools | Same model without tools |
+|---|---|---|
+| Trips, pay, travel times (SQL) | 21 of 21 | 5 of 21 |
+| Forecasts | 16 of 16 | 1 of 16 |
+| Forecast against actual | 3 of 3 | 0 of 3 |
+| Simulated policies | 8 of 8 | 0 of 8 |
+| Should be refused | 12 of 12 | 12 of 12 |
+| All | 60 of 60 | 18 of 60 |
+<!-- /results:agent -->
+
+How far to trust this: the questions are clearly worded and generated from templates, so they are easier than what
+real users ask. Refusals say little about the tools, because both versions are told in the prompt what data
+exists. The expected answers for forecast and simulation questions read their files through the same code as the
+tools, so only the SQL questions are a fully separate check.
 
 ## Dashboard
 

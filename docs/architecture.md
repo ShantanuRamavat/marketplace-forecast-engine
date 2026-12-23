@@ -48,7 +48,7 @@ flowchart LR
 | Congestion pricing study | `src/mfe/causal/` | `reports/causal*` |
 | API, registry, gate, drift | `src/mfe/serving/`, `src/mfe/mlops/` | `reports/latency*`, `reports/mlops*` |
 | Coverage and expansion | `src/mfe/coverage/` | `reports/coverage*` |
-| Ops agent | `src/mfe/agent/` | evaluation harness |
+| Ops agent | `src/mfe/agent/` | `reports/agent_eval.json` |
 
 ## Design choices
 
@@ -76,5 +76,4 @@ not seen. Repeating the same weeks would produce the same model.
 
 ## What is not run
 
-BigQuery and Vertex AI files are written but not run (no cloud credentials). The ops agent's evaluation
-needs an API key. The dashboard is public as a static page; the API is not deployed.
+BigQuery and Vertex AI files are written but not run (no cloud credentials). The dashboard is public as a static page; the API is not deployed.

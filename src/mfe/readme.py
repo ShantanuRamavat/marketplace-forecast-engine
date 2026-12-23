@@ -303,6 +303,24 @@ def section_gate() -> str:
                   for k, v in g["gate"].items()])
 
 
+def section_agent() -> str:
+    a = load("agent_eval")
+    if a["status"] != "scored":
+        return "_Not run yet._"
+    t, n = a["with_tools"], a["same_model_without_tools"]
+    label = {"sql": "Trips, pay, travel times (SQL)", "forecast": "Forecasts", "both": "Forecast against actual",
+             "simulation": "Simulated policies", "refusal": "Should be refused"}
+
+    def right(r, kind=None):
+        g = [x["correct"] for x in r["questions"] if kind in (None, x["kind"])]
+        return f"{sum(g)} of {len(g)}"
+
+    rows = [[v, right(t, k), right(n, k)] for k, v in label.items()] + [["All", right(t), right(n)]]
+    return (f"Model: `{a['model']}`. Each question was asked once per column. Estimated API cost: "
+            f"${t['cost_usd'] + n['cost_usd']:.2f}.\n\n"
+            + table(["Question type", "Correct with tools", "Same model without tools"], rows))
+
+
 def render(text: str) -> str:
     def sub(m: re.Match) -> str:
         name = m.group(1)
