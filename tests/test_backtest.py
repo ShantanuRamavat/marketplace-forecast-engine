@@ -44,3 +44,21 @@ def test_report_covers_every_slice(tmp_path, monkeypatch):
     out = bt.report(["a"], "t")
     assert {"h", "size_bucket", "special", "event", "fold", "zone_coverage"} == set(out["by"])
     assert (pd.read_csv(tmp_path / "forecast_t_h.csv").naive_mase == 2).all()
+
+
+def test_predicting_in_chunks_changes_nothing(synthetic, make_builder):
+    from mfe.forecast.backtest import predict_window
+    from mfe.forecast.data import Panel
+
+    Y, slots, zones, A, res = synthetic
+
+    class Model:
+        def predict(self, fb, t, z, h, X):
+            m = X.select_dtypes("number").fillna(0).sum(axis=1).to_numpy(float)
+            return pd.DataFrame({"q10": m - 1, "q50": m, "q90": m + 1})
+
+    p, fb = Panel(Y, slots, zones, A, res), make_builder(Y, slots, zones, A, res)
+    origins = range(fb.min_origin, fb.min_origin + 11)
+    origins = pd.Index(origins).to_numpy()
+    pd.testing.assert_frame_equal(predict_window(p, fb, Model(), origins, chunk=4),
+                                  predict_window(p, fb, Model(), origins, chunk=11))

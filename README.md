@@ -8,11 +8,16 @@ Data: three years of Uber and Lyft trips from the NYC Taxi and Limousine Commiss
 October 2026), weather forecasts, public events, land use and subway stations.
 
 <!-- results:summary -->
-* Hourly forecast error (WAPE) 14.2% against 19.7% for the same hour last week, 28% lower (rolling backtests).
-* 80.8% of actuals inside the 80% interval, 71.3% before calibration (rolling backtests).
-* **Simulated** cost per package with drivers scheduled from this forecast: -0.71% [-0.98, -0.46] against the same hour last week (backtest folds, 95% interval).
+* Hourly forecast error (WAPE) 12.5% against 15.3% for the same hour last week, 18% lower (holdout).
+* 80.3% of actuals inside the 80% interval, 74.7% before calibration (holdout).
+* **Simulated** cost per package with drivers scheduled from this forecast: -0.07% [-0.36, +0.19] against the same hour last week (holdout, 95% interval).
 * p95 latency 32 ms from a Docker container with 8 clients; 6 of 6 failure tests passed.
 <!-- /results:summary -->
+
+**The short answer:** the forecast is clearly better, and that is worth little here. In the backtests it
+lowered simulated cost per package by under one percent. On the holdout the saving against the simplest
+baseline could not be told apart from zero. Even a perfect forecast would save only around one percent,
+because on-demand drivers absorb most planning mistakes. How orders are bundled matters far more.
 
 ## Read this first
 
@@ -20,7 +25,7 @@ October 2026), weather forecasts, public events, land use and subway stations.
   higher wherever drivers were short.
 * **Delivery results are simulated.** There are no delivery orders and no driver accept or decline records
   in the data. Orders are synthetic, acceptance follows an assumed curve, and both are labelled so below.
-* **The final eight weeks are a holdout.** They are scored once, after every model and setting is fixed.
+* **The final eight weeks are a holdout.** They were scored once, after every model and setting was fixed.
 * **Not run:** BigQuery and Vertex AI (code only, no cloud account), scoring of the LLM ops agent (no API
   key), the generated Feast definitions (the API uses its own Redis store with the same features), and a
   public demo.
@@ -77,8 +82,28 @@ Ten folds before the holdout, four of them over Thanksgiving to New Year.
 ### Holdout
 
 <!-- results:forecast_holdout -->
-_Not run yet._
+1,394,952 forecasts.
+
+| Model | WAPE | MASE | Pinball loss | Actuals inside 80% interval |
+|---|---|---|---|---|
+| Same hour last week | 15.3% | 0.934 |  |  |
+| LightGBM, uncalibrated | 12.5% | 0.750 | 4.643 | 74.7% |
+| LightGBM, conformal | 12.5% | 0.750 | 4.640 | 80.3% |
+
+| Slice | WAPE last week | WAPE LightGBM | Coverage uncalibrated | Coverage conformal |
+|---|---|---|---|---|
+| large(50+/h) | 14.6% | 12.1% | 75.5% | 80.7% |
+| medium(10-50/h) | 24.8% | 19.7% | 75.8% | 79.1% |
+| small(1-10/h) | 53.7% | 41.6% | 77.4% | 79.1% |
+| tiny(<1/h) | 174.8% | 110.5% | 38.4% | 84.6% |
+| ordinary days | 14.9% | 12.4% | 74.7% | 79.9% |
+| holidays and Christmas period | 25.7% | 18.3% | 74.4% | 91.2% |
 <!-- /results:forecast_holdout -->
+
+**Known gap:** the city's event archive ended on August 27, 2026, before the holdout began. The model
+therefore saw no large events in these weeks, and there is no event slice to report. This was found after
+scoring, and the holdout was not scored again. Holiday coverage here rests on two days, Labor Day and
+Columbus Day, and the intervals were too wide on them.
 
 ### Next two hours, in 15-minute steps
 
@@ -119,6 +144,9 @@ from zones with similar land use, transit and borough.
 | 14 | 14.2% ± 1.3 | 59.2% ± 6.5 | 22.0% ± 2.7 | 14.2% ± 1.0 | 82.8% |
 | 28 | 14.3% ± 1.5 | 59.2% ± 6.5 | 22.2% ± 2.8 | 13.5% ± 1.3 | 82.7% |
 <!-- /results:coldstart -->
+
+The Bayesian model earns its place in the first week. From two weeks on, a zone's own hourly average is as good
+or better.
 
 ![Error by days of history](reports/figures/coldstart.png)
 
@@ -177,10 +205,34 @@ Simulated: 81 days, 6 stores, 2 seeds, 521,978 packages per policy.
 The same comparison on the holdout weeks:
 
 <!-- results:simulation_holdout -->
-_Not run yet._
+Simulated: 55 days, 6 stores, 2 seeds, 402,684 packages per policy.
+
+| Drivers scheduled from | Cost per package | Deliveries per driver hour | Late | Error in planned volume |
+|---|---|---|---|---|
+| Same hour last week | $10.062 | 2.833 | 4.7% | 7.4% |
+| Same hour last week, with a calibrated band | $10.086 | 2.902 | 5.5% | 7.6% |
+| LightGBM, median only | $10.037 | 2.886 | 5.2% | 7.0% |
+| LightGBM, full distribution | $10.055 | 2.923 | 5.6% | 6.4% |
+| Reference only: perfect forecast | $9.982 | 2.871 | 4.9% | 0.6% |
+
+| Comparison | Cost per package [95% interval] | Deliveries per driver hour [95% interval] |
+|---|---|---|
+| LightGBM distribution vs same hour last week | -0.07% [-0.36, +0.19] | +3.19% [+2.58, +3.85] |
+| LightGBM distribution vs last week with a band | -0.31% [-0.56, -0.06] | +0.75% [+0.21, +1.33] |
+| LightGBM distribution vs its own median | +0.19% [+0.05, +0.32] | +1.28% [+1.17, +1.39] |
+| Perfect forecast vs LightGBM distribution | -0.73% [-0.98, -0.50] | -1.79% [-2.33, -1.25] |
+| Optimized vs greedy bundling, same forecast | -2.2% [-2.4, -2.1] | +2.2% [+2.2, +2.3] |
+| Optimized vs no bundling, same forecast | -34.5% [-34.7, -34.4] | +51.4% [+51.2, +51.5] |
 <!-- /results:simulation_holdout -->
 
-Change in cost per package when the assumptions move, on every fourth day:
+Two results did not go the way the design assumed. Planning from the full distribution was no cheaper than
+planning from the median, and on the holdout it cost slightly more: it schedules fewer drivers, which raises
+deliveries per driver hour but also late packages. And the saving seen in the backtests did not repeat
+against the plain baseline, whose error was already lower in these weeks.
+
+Change in cost per package when the assumptions move, on every fourth backtest day. The advantage
+cannot be told apart from zero when drivers are expensive or traffic is worse than planned. For small stores
+it holds against last week's demand, but not once that baseline gets its own calibrated band:
 
 <!-- results:sensitivity -->
 | Simulated world | vs same hour last week | vs last week with a band | Perfect forecast vs ours |
@@ -281,6 +333,11 @@ with similar zones outside it.
 | Placebo start 2024-07-07, levels | -1.1% [-3.1, +0.9] | should be zero |
 <!-- /results:causal -->
 
+The main design finds no clear change in pickups. Designs that work in levels show a clear drop, but the
+levels comparison fails its pre-trend check, so zones inside and outside were already moving apart before the
+charge began. The season-aligned synthetic control still disagrees with the main result, so the honest reading
+is a small effect at most under the main design, with an answer that depends on the method.
+
 ![Congestion pricing study](reports/figures/congestion_pricing.png)
 
 ## Production layer
@@ -326,6 +383,13 @@ Target set before the first run: p95 below 50 ms. Client and server share one la
 | v2-damaged | 13.17% | 11.86% | 10 of 28 | blocked |
 | v2 | 11.75% | 11.86% | 0 of 28 | promoted |
 <!-- /results:gate -->
+
+## Dashboard
+
+Demand, uncertainty and coverage gaps on an H3 map, with alerts and a ranking of zones for the next hub. Hubs
+and orders are synthetic.
+
+![Dashboard](docs/dashboard.png)
 
 ## Run it
 

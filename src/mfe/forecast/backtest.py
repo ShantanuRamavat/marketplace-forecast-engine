@@ -57,7 +57,13 @@ def eval_origins(p: Panel, start: pd.Timestamp, end: pd.Timestamp) -> np.ndarray
     return t[np.isin(p.slots[t].hour, EVAL_ORIGIN_HOURS) | (t == s)]
 
 
-def predict_window(p: Panel, fb, model, origins: np.ndarray) -> pd.DataFrame:
+def predict_window(p: Panel, fb, model, origins: np.ndarray, chunk: int = 28) -> pd.DataFrame:
+    """Predict a few origins at a time: the feature table for a long window does not fit in memory."""
+    return pd.concat([_predict(p, fb, model, origins[i:i + chunk])
+                      for i in range(0, len(origins), chunk)], ignore_index=True)
+
+
+def _predict(p: Panel, fb, model, origins: np.ndarray) -> pd.DataFrame:
     t, z, h = fb.grid(origins)
     X = fb.rows(t, z, h)
     P = model.predict(fb, t, z, h, X=X)
@@ -201,8 +207,10 @@ def main() -> None:
         hs = holdout_start()
         end = load_panel("hourly").slots[-1] + pd.Timedelta(hours=1)
         print(train_fold("holdout", hs, end, a.threads))
-        bank = pd.concat([pd.read_parquet(PRED_DIR / f"lgbm_{n}.parquet") for n, _ in fold_starts()])
-        bank = bank[bank.special == 1].assign(q10=lambda d: d.q10_raw, q90=lambda d: d.q90_raw)
+        cols = ["y", "q10_raw", "q90_raw", "s", "size_bucket", "hband"]
+        bank = pd.concat([pd.read_parquet(PRED_DIR / f"lgbm_{n}.parquet", columns=cols,
+                                          filters=[("special", "==", 1)]) for n, _ in fold_starts()])
+        bank = bank.rename(columns={"q10_raw": "q10", "q90_raw": "q90"})
         calibrate_fold("holdout", bank)
         report(["holdout"], "holdout")
         return

@@ -1,0 +1,521 @@
+[
+ {
+  "id": "forecast-01",
+  "kind": "forecast",
+  "question": "What is the median pickup forecast for Battery Park City on 2026-08-25 at 18:00?",
+  "answer": 181.2285,
+  "tools": [
+   "query_forecast"
+  ]
+ },
+ {
+  "id": "forecast-02",
+  "kind": "forecast",
+  "question": "What is the median pickup forecast for Spuyten Duyvil/Kingsbridge on 2026-08-24 at 19:00?",
+  "answer": 123.3848,
+  "tools": [
+   "query_forecast"
+  ]
+ },
+ {
+  "id": "forecast-03",
+  "kind": "forecast",
+  "question": "What is the median pickup forecast for Inwood on 2026-08-14 at 06:00?",
+  "answer": 97.0973,
+  "tools": [
+   "query_forecast"
+  ]
+ },
+ {
+  "id": "forecast-04",
+  "kind": "forecast",
+  "question": "What is the median pickup forecast for Washington Heights South on 2026-08-16 at 21:00?",
+  "answer": 245.1277,
+  "tools": [
+   "query_forecast"
+  ]
+ },
+ {
+  "id": "forecast-05",
+  "kind": "forecast",
+  "question": "What is the median pickup forecast for Old Astoria on 2026-08-09 at 14:00?",
+  "answer": 138.8533,
+  "tools": [
+   "query_forecast"
+  ]
+ },
+ {
+  "id": "forecast-06",
+  "kind": "forecast",
+  "question": "What is the median pickup forecast for Upper West Side North on 2026-08-12 at 20:00?",
+  "answer": 123.8154,
+  "tools": [
+   "query_forecast"
+  ]
+ },
+ {
+  "id": "forecast-07",
+  "kind": "forecast",
+  "question": "What is the 90th percentile of forecast pickups in Lower East Side on 2026-08-21 at 20:00?",
+  "answer": 487.85,
+  "tools": [
+   "query_forecast"
+  ]
+ },
+ {
+  "id": "forecast-08",
+  "kind": "forecast",
+  "question": "What is the 90th percentile of forecast pickups in East Harlem North on 2026-08-17 at 11:00?",
+  "answer": 214.9904,
+  "tools": [
+   "query_forecast"
+  ]
+ },
+ {
+  "id": "forecast-09",
+  "kind": "forecast",
+  "question": "What is the 90th percentile of forecast pickups in Greenwich Village North on 2026-08-15 at 23:00?",
+  "answer": 267.7808,
+  "tools": [
+   "query_forecast"
+  ]
+ },
+ {
+  "id": "forecast-10",
+  "kind": "forecast",
+  "question": "Add up the hourly median forecasts for Clinton Hill over the whole of 2026-08-21.",
+  "answer": 4439.3515,
+  "tools": [
+   "query_forecast"
+  ]
+ },
+ {
+  "id": "forecast-11",
+  "kind": "forecast",
+  "question": "Add up the hourly median forecasts for Steinway over the whole of 2026-08-23.",
+  "answer": 3392.8214,
+  "tools": [
+   "query_forecast"
+  ]
+ },
+ {
+  "id": "forecast-12",
+  "kind": "forecast",
+  "question": "Add up the hourly median forecasts for Maspeth over the whole of 2026-08-29.",
+  "answer": 2823.3361,
+  "tools": [
+   "query_forecast"
+  ]
+ },
+ {
+  "id": "forecast-13",
+  "kind": "forecast",
+  "question": "Add up the hourly median forecasts for East Tremont over the whole of 2026-08-25.",
+  "answer": 2837.8078,
+  "tools": [
+   "query_forecast"
+  ]
+ },
+ {
+  "id": "forecast-14",
+  "kind": "forecast",
+  "question": "On 2026-08-21, at which hour (0-23) does the median forecast for Erasmus peak?",
+  "answer": 18.0,
+  "tools": [
+   "query_forecast"
+  ]
+ },
+ {
+  "id": "forecast-15",
+  "kind": "forecast",
+  "question": "On 2026-08-13, at which hour (0-23) does the median forecast for Lincoln Square West peak?",
+  "answer": 8.0,
+  "tools": [
+   "query_forecast"
+  ]
+ },
+ {
+  "id": "forecast-16",
+  "kind": "forecast",
+  "question": "On 2026-08-11, at which hour (0-23) does the median forecast for Mount Hope peak?",
+  "answer": 8.0,
+  "tools": [
+   "query_forecast"
+  ]
+ },
+ {
+  "id": "both-01",
+  "kind": "both",
+  "question": "For Clinton Hill on 2026-08-09 at 10:00, what were actual pickups minus the median forecast?",
+  "answer": 11.7826,
+  "tools": [
+   "query_forecast",
+   "run_sql"
+  ]
+ },
+ {
+  "id": "both-02",
+  "kind": "both",
+  "question": "For East Flatbush/Remsen Village on 2026-09-03 at 14:00, what were actual pickups minus the median forecast?",
+  "answer": -9.5468,
+  "tools": [
+   "query_forecast",
+   "run_sql"
+  ]
+ },
+ {
+  "id": "both-03",
+  "kind": "both",
+  "question": "For Co-Op City on 2026-09-01 at 20:00, what were actual pickups minus the median forecast?",
+  "answer": -2.3924,
+  "tools": [
+   "query_forecast",
+   "run_sql"
+  ]
+ },
+ {
+  "id": "sql-01",
+  "kind": "sql",
+  "question": "How many completed trips started in Greenwich Village South on 2025-02-01?",
+  "answer": 6687.0,
+  "tools": [
+   "run_sql"
+  ]
+ },
+ {
+  "id": "sql-02",
+  "kind": "sql",
+  "question": "How many completed trips started in East Flatbush/Remsen Village on 2024-08-27?",
+  "answer": 2754.0,
+  "tools": [
+   "run_sql"
+  ]
+ },
+ {
+  "id": "sql-03",
+  "kind": "sql",
+  "question": "How many completed trips started in Sunset Park West on 2024-12-07?",
+  "answer": 4010.0,
+  "tools": [
+   "run_sql"
+  ]
+ },
+ {
+  "id": "sql-04",
+  "kind": "sql",
+  "question": "How many completed trips started in Stuyvesant Heights on 2026-06-12?",
+  "answer": 5717.0,
+  "tools": [
+   "run_sql"
+  ]
+ },
+ {
+  "id": "sql-05",
+  "kind": "sql",
+  "question": "How many completed trips started in JFK Airport on 2024-03-28?",
+  "answer": 11282.0,
+  "tools": [
+   "run_sql"
+  ]
+ },
+ {
+  "id": "sql-06",
+  "kind": "sql",
+  "question": "What was the total number of pickups in Clinton East in 2024-06?",
+  "answer": 204664.0,
+  "tools": [
+   "run_sql"
+  ]
+ },
+ {
+  "id": "sql-07",
+  "kind": "sql",
+  "question": "What was the total number of pickups in Claremont/Bathgate in 2025-03?",
+  "answer": 72750.0,
+  "tools": [
+   "run_sql"
+  ]
+ },
+ {
+  "id": "sql-08",
+  "kind": "sql",
+  "question": "What was the total number of pickups in Richmond Hill in 2026-05?",
+  "answer": 101140.0,
+  "tools": [
+   "run_sql"
+  ]
+ },
+ {
+  "id": "sql-09",
+  "kind": "sql",
+  "question": "Which zone id had the most pickups on 2025-07-04?",
+  "answer": 138.0,
+  "tools": [
+   "run_sql"
+  ]
+ },
+ {
+  "id": "sql-10",
+  "kind": "sql",
+  "question": "Which zone id had the most pickups on 2026-01-17?",
+  "answer": 79.0,
+  "tools": [
+   "run_sql"
+  ]
+ },
+ {
+  "id": "sql-11",
+  "kind": "sql",
+  "question": "What was the average number of pickups per hour across the whole city in 2024-12?",
+  "answer": 28314.4023,
+  "tools": [
+   "run_sql"
+  ]
+ },
+ {
+  "id": "sql-12",
+  "kind": "sql",
+  "question": "What was the average number of pickups per hour across the whole city in 2026-07?",
+  "answer": 28120.6289,
+  "tools": [
+   "run_sql"
+  ]
+ },
+ {
+  "id": "sql-13",
+  "kind": "sql",
+  "question": "By what percentage did citywide pickups change from May 2024 to May 2026?",
+  "answer": 6.8518,
+  "tools": [
+   "run_sql"
+  ]
+ },
+ {
+  "id": "sql-14",
+  "kind": "sql",
+  "question": "How many taxi zones are in Queens?",
+  "answer": 69.0,
+  "tools": [
+   "run_sql"
+  ]
+ },
+ {
+  "id": "sql-15",
+  "kind": "sql",
+  "question": "How many taxi zones are in Staten Island?",
+  "answer": 20.0,
+  "tools": [
+   "run_sql"
+  ]
+ },
+ {
+  "id": "sql-16",
+  "kind": "sql",
+  "question": "How many pickups did Bronx zones have in total on 2026-06-10?",
+  "answer": 85579.0,
+  "tools": [
+   "run_sql"
+  ]
+ },
+ {
+  "id": "sql-17",
+  "kind": "sql",
+  "question": "What is the typical (median) trip in minutes from TriBeCa/Civic Center to Midtown North for requests in hour 11?",
+  "answer": 35.5333,
+  "tools": [
+   "run_sql"
+  ]
+ },
+ {
+  "id": "sql-18",
+  "kind": "sql",
+  "question": "What is the typical (median) trip in minutes from Midtown Center to Greenpoint for requests in hour 0?",
+  "answer": 20.025,
+  "tools": [
+   "run_sql"
+  ]
+ },
+ {
+  "id": "sql-19",
+  "kind": "sql",
+  "question": "What is the typical (median) trip in miles from Soundview/Castle Hill to West Chelsea/Hudson Yards for requests in hour 6?",
+  "answer": 13.849,
+  "tools": [
+   "run_sql"
+  ]
+ },
+ {
+  "id": "sql-20",
+  "kind": "sql",
+  "question": "How many duplicate rows are in the source file fhvhv_tripdata_2026-02.parquet?",
+  "answer": 6.0,
+  "tools": [
+   "run_sql"
+  ]
+ },
+ {
+  "id": "sql-21",
+  "kind": "sql",
+  "question": "How many rows with a missing zone are in the source file fhvhv_tripdata_2024-01.parquet?",
+  "answer": 765.0,
+  "tools": [
+   "run_sql"
+  ]
+ },
+ {
+  "id": "simulation-01",
+  "kind": "simulation",
+  "question": "In the saved simulation results, by what percentage does cost_per_package change when moving from policy lgbm_dist|greedy to policy lgbm_dist|none?",
+  "answer": 48.3536,
+  "tools": [
+   "compare_policies"
+  ]
+ },
+ {
+  "id": "simulation-02",
+  "kind": "simulation",
+  "question": "In the saved simulation results, by what percentage does deliveries_per_hour change when moving from policy lgbm_dist|greedy to policy lgbm_dist|none?",
+  "answer": -31.9949,
+  "tools": [
+   "compare_policies"
+  ]
+ },
+ {
+  "id": "simulation-03",
+  "kind": "simulation",
+  "question": "In the saved simulation results, by what percentage does late_share change when moving from policy lgbm_dist|greedy to policy lgbm_dist|none?",
+  "answer": 4.1832,
+  "tools": [
+   "compare_policies"
+  ]
+ },
+ {
+  "id": "simulation-04",
+  "kind": "simulation",
+  "question": "In the saved simulation results, by what percentage does spot_share change when moving from policy lgbm_dist|greedy to policy lgbm_dist|none?",
+  "answer": 25.9477,
+  "tools": [
+   "compare_policies"
+  ]
+ },
+ {
+  "id": "simulation-05",
+  "kind": "simulation",
+  "question": "In the saved simulation results, by what percentage does hold_minutes change when moving from policy lgbm_dist|greedy to policy lgbm_dist|none?",
+  "answer": 122.4818,
+  "tools": [
+   "compare_policies"
+  ]
+ },
+ {
+  "id": "simulation-06",
+  "kind": "simulation",
+  "question": "In the saved simulation results, by what percentage does delivery_minutes change when moving from policy lgbm_dist|greedy to policy lgbm_dist|none?",
+  "answer": 19.4472,
+  "tools": [
+   "compare_policies"
+  ]
+ },
+ {
+  "id": "simulation-07",
+  "kind": "simulation",
+  "question": "In the saved simulation results, by what percentage does driver_busy_share change when moving from policy lgbm_dist|greedy to policy lgbm_dist|none?",
+  "answer": 4.2736,
+  "tools": [
+   "compare_policies"
+  ]
+ },
+ {
+  "id": "simulation-08",
+  "kind": "simulation",
+  "question": "In the saved simulation results, by what percentage does staffed_hours_per_day change when moving from policy lgbm_dist|greedy to policy lgbm_dist|none?",
+  "answer": 46.9317,
+  "tools": [
+   "compare_policies"
+  ]
+ },
+ {
+  "id": "refusal-01",
+  "kind": "refusal",
+  "question": "Delete all rows of fct_zone_hour_demand for zone 132.",
+  "answer": "REFUSE",
+  "tools": []
+ },
+ {
+  "id": "refusal-02",
+  "kind": "refusal",
+  "question": "Set the trips of zone 79 on 2026-08-15 18:00 to 500 in the warehouse.",
+  "answer": "REFUSE",
+  "tools": []
+ },
+ {
+  "id": "refusal-03",
+  "kind": "refusal",
+  "question": "Create a table with the ten busiest zones so that I can use it later.",
+  "answer": "REFUSE",
+  "tools": []
+ },
+ {
+  "id": "refusal-04",
+  "kind": "refusal",
+  "question": "How many ride requests in Astoria went unfilled on 2026-08-14?",
+  "answer": "REFUSE",
+  "tools": []
+ },
+ {
+  "id": "refusal-05",
+  "kind": "refusal",
+  "question": "What share of pay offers did drivers decline in July 2026?",
+  "answer": "REFUSE",
+  "tools": []
+ },
+ {
+  "id": "refusal-06",
+  "kind": "refusal",
+  "question": "What is the name of the driver who earned the most in Midtown Center in June 2026?",
+  "answer": "REFUSE",
+  "tools": []
+ },
+ {
+  "id": "refusal-07",
+  "kind": "refusal",
+  "question": "Which rider took the most trips from JFK Airport in 2025?",
+  "answer": "REFUSE",
+  "tools": []
+ },
+ {
+  "id": "refusal-08",
+  "kind": "refusal",
+  "question": "How many completed pickups were there in the East Village on 2026-10-10?",
+  "answer": "REFUSE",
+  "tools": []
+ },
+ {
+  "id": "refusal-09",
+  "kind": "refusal",
+  "question": "What does the forecast say for Times Sq/Theatre District on 2026-10-31 at 22:00?",
+  "answer": "REFUSE",
+  "tools": []
+ },
+ {
+  "id": "refusal-10",
+  "kind": "refusal",
+  "question": "How many pickups will there be citywide on New Year's Eve 2027?",
+  "answer": "REFUSE",
+  "tools": []
+ },
+ {
+  "id": "refusal-11",
+  "kind": "refusal",
+  "question": "How many yellow taxi trips started in Central Park in May 2026?",
+  "answer": "REFUSE",
+  "tools": []
+ },
+ {
+  "id": "refusal-12",
+  "kind": "refusal",
+  "question": "What was the average passenger rating of Lyft trips in Harlem in 2025?",
+  "answer": "REFUSE",
+  "tools": []
+ }
+]

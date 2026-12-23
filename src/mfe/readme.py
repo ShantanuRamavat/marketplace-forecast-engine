@@ -58,6 +58,8 @@ def _forecast(tag: str) -> str:
            pct(x["cal_coverage80"])] for x in f["by"]["size_bucket"]]
     for key, names in (("special", {0: "ordinary days", 1: "holidays and Christmas period"}),
                        ("event", {0: "no large event nearby", 1: "large event in the borough"})):
+        if len(f["by"][key]) < 2:        # one-sided slice: nothing to compare, or the feed is missing
+            continue
         sl += [[names[int(x[key])], pct(x["naive_wape"]), pct(x["cal_wape"]), pct(x["raw_coverage80"]),
                 pct(x["cal_coverage80"])] for x in f["by"][key]]
     out.append(table(["Slice", "WAPE last week", "WAPE LightGBM", "Coverage uncalibrated",

@@ -1,0 +1,399 @@
+{
+  "label": "SYNTHETIC delivery orders and hubs; demand forecast, travel times and pay formula are from real trips",
+  "fold": "roll6",
+  "forecast_window": [
+    "2026-08-09 00:00:00",
+    "2026-09-05 18:00:00"
+  ],
+  "assumptions": {
+    "orders_per_ride": 0.02,
+    "hubs": 12,
+    "hub_spacing_km": 4.0,
+    "service_minutes": 20.0,
+    "hub_fixed_dollars_per_day": 1500.0,
+    "handover_minutes": 3.0,
+    "min_commercial_sqft": 1000000.0,
+    "min_new_orders_per_day": 20.0,
+    "one_order_per_trip": true
+  },
+  "pay_formula": {
+    "base": -0.019979259497441962,
+    "per_mile": 1.7011916897073691,
+    "per_minute": 0.6504612400864584
+  },
+  "hubs": [
+    {
+      "zone_id": 61,
+      "zone_name": "Crown Heights North",
+      "borough": "Brooklyn"
+    },
+    {
+      "zone_id": 76,
+      "zone_name": "East New York",
+      "borough": "Brooklyn"
+    },
+    {
+      "zone_id": 161,
+      "zone_name": "Midtown Center",
+      "borough": "Manhattan"
+    },
+    {
+      "zone_id": 112,
+      "zone_name": "Greenpoint",
+      "borough": "Brooklyn"
+    },
+    {
+      "zone_id": 7,
+      "zone_name": "Astoria",
+      "borough": "Queens"
+    },
+    {
+      "zone_id": 42,
+      "zone_name": "Central Harlem North",
+      "borough": "Manhattan"
+    },
+    {
+      "zone_id": 130,
+      "zone_name": "Jamaica",
+      "borough": "Queens"
+    },
+    {
+      "zone_id": 231,
+      "zone_name": "TriBeCa/Civic Center",
+      "borough": "Manhattan"
+    },
+    {
+      "zone_id": 82,
+      "zone_name": "Elmhurst",
+      "borough": "Queens"
+    },
+    {
+      "zone_id": 89,
+      "zone_name": "Flatbush/Ditmas Park",
+      "borough": "Brooklyn"
+    },
+    {
+      "zone_id": 198,
+      "zone_name": "Ridgewood",
+      "borough": "Queens"
+    },
+    {
+      "zone_id": 92,
+      "zone_name": "Flushing",
+      "borough": "Queens"
+    }
+  ],
+  "synthetic_orders_per_day": 13130.43360240726,
+  "order_share_covered": 0.8831758592988477,
+  "h3_cells": 1077,
+  "h3_cells_always_covered": 583,
+  "h3_cells_never_covered": 240,
+  "h3_cells_covered_mean_share": 0.6576137418755803,
+  "coverage_by_hour": [
+    {
+      "hour": 0,
+      "order_share_covered": 0.9599654085447364,
+      "cells_covered": 780
+    },
+    {
+      "hour": 1,
+      "order_share_covered": 0.9688154860413762,
+      "cells_covered": 794
+    },
+    {
+      "hour": 2,
+      "order_share_covered": 0.970855254195324,
+      "cells_covered": 790
+    },
+    {
+      "hour": 3,
+      "order_share_covered": 0.9746752669122094,
+      "cells_covered": 797
+    },
+    {
+      "hour": 4,
+      "order_share_covered": 0.9745668573418288,
+      "cells_covered": 797
+    },
+    {
+      "hour": 5,
+      "order_share_covered": 0.9637480452883174,
+      "cells_covered": 789
+    },
+    {
+      "hour": 6,
+      "order_share_covered": 0.9340059289048086,
+      "cells_covered": 766
+    },
+    {
+      "hour": 7,
+      "order_share_covered": 0.8585893826118218,
+      "cells_covered": 699
+    },
+    {
+      "hour": 8,
+      "order_share_covered": 0.8556669206842671,
+      "cells_covered": 688
+    },
+    {
+      "hour": 9,
+      "order_share_covered": 0.8642696107884364,
+      "cells_covered": 694
+    },
+    {
+      "hour": 10,
+      "order_share_covered": 0.8788791838606851,
+      "cells_covered": 694
+    },
+    {
+      "hour": 11,
+      "order_share_covered": 0.8602781730114923,
+      "cells_covered": 675
+    },
+    {
+      "hour": 12,
+      "order_share_covered": 0.8598365837943778,
+      "cells_covered": 658
+    },
+    {
+      "hour": 13,
+      "order_share_covered": 0.841869825800458,
+      "cells_covered": 630
+    },
+    {
+      "hour": 14,
+      "order_share_covered": 0.8077569236947477,
+      "cells_covered": 608
+    },
+    {
+      "hour": 15,
+      "order_share_covered": 0.7876773960259641,
+      "cells_covered": 596
+    },
+    {
+      "hour": 16,
+      "order_share_covered": 0.8068197293417672,
+      "cells_covered": 603
+    },
+    {
+      "hour": 17,
+      "order_share_covered": 0.8183108568035795,
+      "cells_covered": 618
+    },
+    {
+      "hour": 18,
+      "order_share_covered": 0.8684565058711701,
+      "cells_covered": 652
+    },
+    {
+      "hour": 19,
+      "order_share_covered": 0.9113468559516994,
+      "cells_covered": 715
+    },
+    {
+      "hour": 20,
+      "order_share_covered": 0.9187896772588092,
+      "cells_covered": 713
+    },
+    {
+      "hour": 21,
+      "order_share_covered": 0.9387652093652955,
+      "cells_covered": 734
+    },
+    {
+      "hour": 22,
+      "order_share_covered": 0.9385625045750001,
+      "cells_covered": 745
+    },
+    {
+      "hour": 23,
+      "order_share_covered": 0.9495253399393263,
+      "cells_covered": 763
+    }
+  ],
+  "zones_ranked": 162,
+  "expansion_top10": [
+    {
+      "zone_id": 32,
+      "zone_name": "Bronxdale",
+      "borough": "Bronx",
+      "new_orders_per_day": 717.6777319949472,
+      "orders_in_reach_per_day": 1486.8268126647372,
+      "driver_cost_per_package": 13.794987530188743,
+      "cost_per_package": 15.88506213210012,
+      "score": 0.9969135802469136,
+      "rank": 1
+    },
+    {
+      "zone_id": 20,
+      "zone_name": "Belmont",
+      "borough": "Bronx",
+      "new_orders_per_day": 748.965005621142,
+      "orders_in_reach_per_day": 1767.8174822229403,
+      "driver_cost_per_package": 14.695047765570306,
+      "cost_per_package": 16.697811564602546,
+      "score": 0.9814814814814814,
+      "rank": 2
+    },
+    {
+      "zone_id": 3,
+      "zone_name": "Allerton/Pelham Gardens",
+      "borough": "Bronx",
+      "new_orders_per_day": 627.6414212855734,
+      "orders_in_reach_per_day": 1269.7756599914064,
+      "driver_cost_per_package": 13.715704935832699,
+      "cost_per_package": 16.105604565031182,
+      "score": 0.9722222222222222,
+      "rank": 3
+    },
+    {
+      "zone_id": 174,
+      "zone_name": "Norwood",
+      "borough": "Bronx",
+      "new_orders_per_day": 637.2191404140648,
+      "orders_in_reach_per_day": 1441.4165982483153,
+      "driver_cost_per_package": 14.174462857793488,
+      "cost_per_package": 16.528441112472564,
+      "score": 0.9691358024691359,
+      "rank": 4
+    },
+    {
+      "zone_id": 18,
+      "zone_name": "Bedford Park",
+      "borough": "Bronx",
+      "new_orders_per_day": 654.7732371536954,
+      "orders_in_reach_per_day": 1644.3208698519388,
+      "driver_cost_per_package": 14.33242430578685,
+      "cost_per_package": 16.623293747122773,
+      "score": 0.9660493827160493,
+      "rank": 5
+    },
+    {
+      "zone_id": 185,
+      "zone_name": "Pelham Parkway",
+      "borough": "Bronx",
+      "new_orders_per_day": 658.6986574481234,
+      "orders_in_reach_per_day": 1445.2606326117732,
+      "driver_cost_per_package": 14.561612139284152,
+      "cost_per_package": 16.83882947233775,
+      "score": 0.962962962962963,
+      "rank": 6
+    },
+    {
+      "zone_id": 78,
+      "zone_name": "East Tremont",
+      "borough": "Bronx",
+      "new_orders_per_day": 699.9948768411664,
+      "orders_in_reach_per_day": 1883.7047906465082,
+      "driver_cost_per_package": 15.655810384903473,
+      "cost_per_package": 17.798683211014684,
+      "score": 0.9567901234567902,
+      "rank": 7
+    },
+    {
+      "zone_id": 254,
+      "zone_name": "Williamsbridge/Olinville",
+      "borough": "Bronx",
+      "new_orders_per_day": 593.8618698132861,
+      "orders_in_reach_per_day": 1178.1034404461388,
+      "driver_cost_per_package": 14.002286940947611,
+      "cost_per_package": 16.52812683107494,
+      "score": 0.9567901234567902,
+      "rank": 8
+    },
+    {
+      "zone_id": 248,
+      "zone_name": "West Farms/Bronx River",
+      "borough": "Bronx",
+      "new_orders_per_day": 694.3297809182434,
+      "orders_in_reach_per_day": 2213.112504337335,
+      "driver_cost_per_package": 16.515151986068474,
+      "cost_per_package": 18.675508694398438,
+      "score": 0.941358024691358,
+      "rank": 9
+    },
+    {
+      "zone_id": 212,
+      "zone_name": "Soundview/Bruckner",
+      "borough": "Bronx",
+      "new_orders_per_day": 700.7371525003939,
+      "orders_in_reach_per_day": 2314.7478435448647,
+      "driver_cost_per_package": 17.59567168895126,
+      "cost_per_package": 19.736274616379397,
+      "score": 0.9290123456790123,
+      "rank": 10
+    }
+  ],
+  "greedy_expansion": [
+    {
+      "zone_id": 20,
+      "added_orders_per_day": 748.965005621142,
+      "order_share_covered": 0.9402162456486047,
+      "zone_name": "Belmont"
+    },
+    {
+      "zone_id": 6,
+      "added_orders_per_day": 321.99333197092255,
+      "order_share_covered": 0.9647389188306915,
+      "zone_name": "Arrochar/Fort Wadsworth"
+    },
+    {
+      "zone_id": 150,
+      "added_orders_per_day": 94.55801155845114,
+      "order_share_covered": 0.9719403574443496,
+      "zone_name": "Manhattan Beach"
+    },
+    {
+      "zone_id": 219,
+      "added_orders_per_day": 94.25810191388972,
+      "order_share_covered": 0.97911895525521,
+      "zone_name": "Springfield Gardens South"
+    },
+    {
+      "zone_id": 263,
+      "added_orders_per_day": 62.36483730004296,
+      "order_share_covered": 0.983868595608946,
+      "zone_name": "Yorkville West"
+    },
+    {
+      "zone_id": 32,
+      "added_orders_per_day": 44.32783817021644,
+      "order_share_covered": 0.9872445570975362,
+      "zone_name": "Bronxdale"
+    },
+    {
+      "zone_id": 118,
+      "added_orders_per_day": 43.342157012435976,
+      "order_share_covered": 0.9905454501468326,
+      "zone_name": "Heartland Village/Todt Hill"
+    },
+    {
+      "zone_id": 117,
+      "added_orders_per_day": 38.60889932016954,
+      "order_share_covered": 0.9934858632732576,
+      "zone_name": "Hammels/Arverne"
+    }
+  ],
+  "sensitivity": {
+    "hub_fixed_0": {
+      "spearman_vs_base": 0.8170924911173443,
+      "top10_overlap": 8
+    },
+    "hub_fixed_1500": {
+      "spearman_vs_base": 0.9999999999999999,
+      "top10_overlap": 10
+    },
+    "hub_fixed_3000": {
+      "spearman_vs_base": 0.998503952207362,
+      "top10_overlap": 10
+    },
+    "service_minutes_15": {
+      "top10_overlap": 5,
+      "order_share_covered_now": 0.6868763874165533
+    },
+    "service_minutes_25": {
+      "top10_overlap": 8,
+      "order_share_covered_now": 0.949836367848277
+    }
+  }
+}

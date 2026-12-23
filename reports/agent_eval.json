@@ -1,0 +1,15 @@
+{
+  "status": "NOT RUN",
+  "reason": "scoring calls the Anthropic API and no credentials were available; the harness was only tested with a scripted fake client",
+  "model_configured": "claude-opus-5-6",
+  "n_questions": 60,
+  "by_kind": {
+    "sql": 21,
+    "forecast": 16,
+    "refusal": 12,
+    "simulation": 8,
+    "both": 3
+  },
+  "with_tools": null,
+  "same_model_without_tools": null
+}

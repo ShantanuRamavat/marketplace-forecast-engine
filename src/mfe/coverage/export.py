@@ -22,7 +22,7 @@ from mfe.data.tables import load_zones
 OUT = PROJECT_ROOT / "dashboard" / "public" / "data"
 MISS_LIMIT = 0.35          # alert when more than 35% of a zone's hours leave the 80% interval
 MIN_MEAN_DEMAND = 5.0      # ignore zones too quiet for the alert to matter
-STALE_DAYS = {"trips": 75, "weather forecast": 75}   # trip files are published about two months late
+STALE_DAYS = {"trips": 75, "weather forecast": 75, "large events": 75}   # trip files are published about two months late
 
 
 def _read(name: str) -> dict | None:
@@ -86,6 +86,9 @@ def stale_data(now: pd.Timestamp) -> list[dict]:
     w = RAW / "weather" / "weather_forecast.parquet"
     if w.exists():
         newest["weather forecast"] = pd.to_datetime(pd.read_parquet(w, columns=["time"]).time).max()
+    e = RAW / "events" / "large_events.parquet"
+    if e.exists():
+        newest["large events"] = pd.to_datetime(pd.read_parquet(e, columns=["start_date_time"]).start_date_time).max()
     out = []
     for k, limit in STALE_DAYS.items():
         age = (now - newest[k]).total_seconds() / 86400 if k in newest else None

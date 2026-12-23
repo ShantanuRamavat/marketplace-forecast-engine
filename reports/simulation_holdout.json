@@ -1,0 +1,265 @@
+{
+  "label": "SIMULATED: synthetic orders, simulated driver acceptance, real demand and forecasts",
+  "folds": [
+    "holdout"
+  ],
+  "days": 55,
+  "stores": {
+    "161": "Midtown Center",
+    "181": "Park Slope",
+    "7": "Astoria",
+    "129": "Jackson Heights",
+    "61": "Crown Heights North",
+    "235": "University Heights"
+  },
+  "seeds": 2,
+  "store_days_per_policy": 660,
+  "packages_per_policy": 402684,
+  "assumptions": {
+    "orders_per_hour": 40.0,
+    "wage_per_hour": 25.0,
+    "late_penalty": 5.0,
+    "promise_minutes": 60.0,
+    "tick": 5.0,
+    "hold_max": 10.0,
+    "urgent_slack": 12.0,
+    "offer_minutes": 2.0,
+    "offer_step": 0.15,
+    "spot_arrival": 5.0,
+    "traffic": 1.0,
+    "traffic_sigma": 0.15,
+    "capacity": 4,
+    "accept": {
+      "intercept": 0.4,
+      "slope": 6.0,
+      "peak": -0.8,
+      "night": -0.4,
+      "short": -0.7,
+      "long_curve": -0.015
+    }
+  },
+  "pay_rates": {
+    "base": -0.019979259497441962,
+    "per_mile": 1.7011916897073691,
+    "per_minute": 0.6504612400864584,
+    "r2": 0.9375207015144019,
+    "trips": 1046809
+  },
+  "policies": {
+    "lgbm_dist|greedy": {
+      "cost_per_package": 10.286851924918192,
+      "deliveries_per_hour": 2.8593010723068177,
+      "late_share": 0.06294017144957337,
+      "spot_share": 0.176026363103575,
+      "hold_minutes": 14.492411687853453,
+      "delivery_minutes": 38.67872179903831,
+      "driver_busy_share": 0.8810870842720906,
+      "staffed_hours_per_day": 183.55,
+      "planned_volume_wape": 0.06428425384699592
+    },
+    "lgbm_dist|none": {
+      "cost_per_package": 15.362484664217254,
+      "deliveries_per_hour": 1.9310335593418642,
+      "late_share": 0.0644401068828163,
+      "spot_share": 0.21773897150122676,
+      "hold_minutes": 32.03602156557395,
+      "delivery_minutes": 46.54987121517242,
+      "driver_busy_share": 0.9092840287091246,
+      "staffed_hours_per_day": 271.8060606060606,
+      "planned_volume_wape": 0.06428425384699592
+    },
+    "lgbm_dist|optimized": {
+      "cost_per_package": 10.055405435054071,
+      "deliveries_per_hour": 2.92324113077574,
+      "late_share": 0.055629227880919035,
+      "spot_share": 0.1837247072145901,
+      "hold_minutes": 15.328764758747752,
+      "delivery_minutes": 39.0178306111549,
+      "driver_busy_share": 0.8865447201882108,
+      "staffed_hours_per_day": 178.8530303030303,
+      "planned_volume_wape": 0.06428425384699592
+    },
+    "lgbm_median|optimized": {
+      "cost_per_package": 10.036653280820152,
+      "deliveries_per_hour": 2.886249103341247,
+      "late_share": 0.05198368944383189,
+      "spot_share": 0.16701185048325734,
+      "hold_minutes": 14.830364027653395,
+      "delivery_minutes": 38.534250701349116,
+      "driver_busy_share": 0.8814605827120294,
+      "staffed_hours_per_day": 183.76969696969698,
+      "planned_volume_wape": 0.06979318241157291
+    },
+    "naive_dist|optimized": {
+      "cost_per_package": 10.086332712651393,
+      "deliveries_per_hour": 2.901581780486884,
+      "late_share": 0.05476254333422734,
+      "spot_share": 0.17946330124862175,
+      "hold_minutes": 15.139981494451183,
+      "delivery_minutes": 38.83810942436477,
+      "driver_busy_share": 0.8806206550608734,
+      "staffed_hours_per_day": 180.9530303030303,
+      "planned_volume_wape": 0.0758867201215401
+    },
+    "naive_point|optimized": {
+      "cost_per_package": 10.062051809027022,
+      "deliveries_per_hour": 2.832994301248908,
+      "late_share": 0.04744414975514299,
+      "spot_share": 0.14971292626476343,
+      "hold_minutes": 14.1747854598434,
+      "delivery_minutes": 37.92299373689825,
+      "driver_busy_share": 0.86981375012827,
+      "staffed_hours_per_day": 190.06969696969696,
+      "planned_volume_wape": 0.07412604551956915
+    },
+    "oracle|optimized": {
+      "cost_per_package": 9.981595738499358,
+      "deliveries_per_hour": 2.8710327095379213,
+      "late_share": 0.04881495167426568,
+      "spot_share": 0.15416058249148215,
+      "hold_minutes": 14.478154851227215,
+      "delivery_minutes": 38.237128556993014,
+      "driver_busy_share": 0.8803900180330975,
+      "staffed_hours_per_day": 186.37575757575758,
+      "planned_volume_wape": 0.006000008618482132
+    }
+  },
+  "headline": {
+    "lgbm_dist_vs_naive_point": {
+      "cost_per_package": {
+        "pct": -0.0660538635568142,
+        "lo": -0.3561378490323319,
+        "hi": 0.19057036275084654
+      },
+      "deliveries_per_hour": {
+        "pct": 3.185563397958413,
+        "lo": 2.5753773324789453,
+        "hi": 3.8530123658969684
+      },
+      "late_share_points": {
+        "diff": 0.8185078125776043,
+        "lo": 0.6515797819327015,
+        "hi": 0.9995927835996717
+      },
+      "days_a_cheaper": 0.43636363636363634,
+      "days": 55
+    },
+    "lgbm_dist_vs_naive_dist": {
+      "cost_per_package": {
+        "pct": -0.3066255940430085,
+        "lo": -0.5585724959873014,
+        "hi": -0.060143814617451705
+      },
+      "deliveries_per_hour": {
+        "pct": 0.7464669937795598,
+        "lo": 0.20708125711708103,
+        "hi": 1.3283281075300524
+      },
+      "late_share_points": {
+        "diff": 0.08666845466916986,
+        "lo": -0.09035568727560042,
+        "hi": 0.27999249079529925
+      },
+      "days_a_cheaper": 0.6545454545454545,
+      "days": 55
+    },
+    "lgbm_median_vs_naive_point": {
+      "cost_per_package": {
+        "pct": -0.2524189766552998,
+        "lo": -0.5279440864462931,
+        "hi": -0.014949232144554622
+      },
+      "deliveries_per_hour": {
+        "pct": 1.8798061848857905,
+        "lo": 1.2763495951838122,
+        "hi": 2.5310408561358244
+      },
+      "late_share_points": {
+        "diff": 0.4539539688688897,
+        "lo": 0.30312741412566957,
+        "hi": 0.610599606702449
+      },
+      "days_a_cheaper": 0.6,
+      "days": 55
+    },
+    "lgbm_dist_vs_lgbm_median": {
+      "cost_per_package": {
+        "pct": 0.1868367244463487,
+        "lo": 0.05252557283680238,
+        "hi": 0.32231783505134226
+      },
+      "deliveries_per_hour": {
+        "pct": 1.2816644062936255,
+        "lo": 1.1743032791015962,
+        "hi": 1.3918145191006426
+      },
+      "late_share_points": {
+        "diff": 0.3645538437087145,
+        "lo": 0.3098568843455449,
+        "hi": 0.422642520191174
+      },
+      "days_a_cheaper": 0.4,
+      "days": 55
+    },
+    "oracle_vs_lgbm_dist": {
+      "cost_per_package": {
+        "pct": -0.7340300401752708,
+        "lo": -0.9763660152392872,
+        "hi": -0.49573843154062347
+      },
+      "deliveries_per_hour": {
+        "pct": -1.7859772390368733,
+        "lo": -2.3334804146219024,
+        "hi": -1.2457674329490076
+      },
+      "late_share_points": {
+        "diff": -0.6814276206653356,
+        "lo": -0.8923940826806482,
+        "hi": -0.4792561084274631
+      },
+      "days_a_cheaper": 0.8,
+      "days": 55
+    }
+  },
+  "bundling": {
+    "optimized_vs_none": {
+      "cost_per_package": {
+        "pct": -34.54570888213535,
+        "lo": -34.660734341369,
+        "hi": -34.43390625887397
+      },
+      "deliveries_per_hour": {
+        "pct": 51.3822023772617,
+        "lo": 51.204609899530396,
+        "hi": 51.54812864280889
+      },
+      "late_share_points": {
+        "diff": -0.8810879001897269,
+        "lo": -1.0056968188826052,
+        "hi": -0.770672115611776
+      },
+      "days_a_cheaper": 1.0,
+      "days": 55
+    },
+    "optimized_vs_greedy": {
+      "cost_per_package": {
+        "pct": -2.249925356692273,
+        "lo": -2.400926337993305,
+        "hi": -2.097860690361257
+      },
+      "deliveries_per_hour": {
+        "pct": 2.236212866430942,
+        "lo": 2.171148958695257,
+        "hi": 2.3032149678163583
+      },
+      "late_share_points": {
+        "diff": -0.7310943568654329,
+        "lo": -0.8087552509726376,
+        "hi": -0.6545874332029207
+      },
+      "days_a_cheaper": 1.0,
+      "days": 55
+    }
+  },
+  "sensitivity": {}
+}
