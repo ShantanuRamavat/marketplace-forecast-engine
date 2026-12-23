@@ -58,3 +58,12 @@ def test_registry_promote_reject_rollback(tmp_path, monkeypatch):
     assert registry.stages()["archived"] == ["v1"] and registry.stages()["shadow"] is None
     assert registry.rollback() == "v1"
     assert [h["action"] for h in registry.stages()["history"]][-1] == "rollback"
+
+
+def test_retraining_waits_for_new_data():
+    from mfe.mlops.retrain import new_data_until, next_version
+
+    slots = pd.date_range("2026-01-01", "2026-09-05 23:00", freq="h")
+    assert new_data_until(slots, "2026-08-09") is None               # production already used these weeks
+    assert new_data_until(slots, "2026-07-12") == pd.Timestamp("2026-08-09")
+    assert next_version(["v1", "v2-damaged", "v10", "notes"]) == "v11" and next_version([]) == "v1"

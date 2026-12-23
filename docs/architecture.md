@@ -71,7 +71,10 @@ that, so larger cases use OR-Tools routing, and the gap to the exact answer is m
 run over eight groups of zones. In one pass, each spills tens of gigabytes to disk on a 16 GB laptop.
 On BigQuery the same models are single queries.
 
+**Retraining waits for data.** The weekly cycle trains only when a check fails and there are weeks production has
+not seen. Repeating the same weeks would produce the same model.
+
 ## What is not run
 
 BigQuery and Vertex AI files are written but not run (no cloud credentials). The ops agent's evaluation
-needs an API key. There is no public deployment.
+needs an API key. The dashboard is public as a static page; the API is not deployed.

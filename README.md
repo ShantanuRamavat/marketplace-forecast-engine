@@ -1,5 +1,8 @@
 # Marketplace forecast-then-optimize engine
 
+**[Live dashboard](https://shantanuramavat.github.io/marketplace-forecast-engine/)** (saved results) |
+[Two-page write-up](docs/writeup.md) | [Architecture](docs/architecture.md)
+
 Forecasts ride demand for every New York City taxi zone, then uses those forecasts to schedule drivers,
 set pay offers and bundle deliveries. The question behind it: **how much is a better demand forecast
 worth once a decision depends on it?**
@@ -27,8 +30,8 @@ because on-demand drivers absorb most planning mistakes. How orders are bundled 
   in the data. Orders are synthetic, acceptance follows an assumed curve, and both are labelled so below.
 * **The final eight weeks are a holdout.** They were scored once, after every model and setting was fixed.
 * **Not run:** BigQuery and Vertex AI (code only, no cloud account), scoring of the LLM ops agent (no API
-  key), the generated Feast definitions (the API uses its own Redis store with the same features), and a
-  public demo.
+  key), and the generated Feast definitions (the API uses its own Redis store with the same features). The public
+  dashboard shows saved results; the forecast API runs locally only.
 * Every table between `results` markers is written by `python -m mfe.readme` from files in `reports/`.
 
 ## Data quality
@@ -383,6 +386,13 @@ Target set before the first run: p95 below 50 ms. Client and server share one la
 | v2-damaged | 13.17% | 11.86% | 10 of 28 | blocked |
 | v2 | 11.75% | 11.86% | 0 of 28 | promoted |
 <!-- /results:gate -->
+
+### Retraining
+
+`python -m mfe.mlops.retrain` runs one cycle: check age, drift and calibration, train a candidate if one is due,
+gate it on four unseen weeks, then promote or block it. `infra/schedule/register_retrain.ps1` registers it as a
+weekly Windows task. The study data is fixed, so a scheduled run finds nothing new until the window in
+`config.py` is extended.
 
 ## Dashboard
 

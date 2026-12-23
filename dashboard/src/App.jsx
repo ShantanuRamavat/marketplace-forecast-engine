@@ -143,7 +143,7 @@ export default function App() {
         <h1>NYC ride demand forecast and delivery coverage</h1>
         <p className="muted">
           {map ? `Mean forecast by hour, ${map.window[0].slice(0, 10)} to ${map.window[1].slice(0, 10)}. ` : ""}
-          Demand is completed Uber and Lyft pickups. Delivery hubs and orders are synthetic.
+          Demand is completed Uber and Lyft pickups. Delivery hubs and orders are synthetic. This page shows saved results, not a live feed.
         </p>
       </header>
 
